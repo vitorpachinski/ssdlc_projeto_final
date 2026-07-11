@@ -546,7 +546,7 @@
               <li>Objetivos do sistema</li>
             </ul>
           </div>
-          <div class="sticky" style="background:var(--green);--rot:.4deg">
+          <div class="sticky" style="background:var(--orange);--rot:.4deg">
             <h4>1.2 Requisitos de Segurança</h4>
             <ul>
               <li>OWASP ASVS</li>
@@ -580,7 +580,7 @@
               <li>Auditoria e logs</li>
             </ul>
           </div>
-          <div class="sticky" style="background:var(--blue);--rot:-.4deg">
+          <div class="sticky" style="background:var(--yellow);--rot:-.4deg">
             <h4>1.5 Modelagem de Ameaças (Threat Modeling)</h4>
             <ul>
               <li>Ameaças STRIDE</li>
@@ -612,7 +612,7 @@
             </ul>
           </div>
 
-          <div class="sticky" style="background:var(--violet);--rot:-.6deg">
+          <div class="sticky" style="background:var(--blue);--rot:-.6deg">
             <h4>1.8 Planejamento Seguro (SSDLC)</h4>
             <ul>
               <li>Pipeline DevSecOps</li>
@@ -722,59 +722,160 @@
       <!-- Stage 2 -->
       <div class="stage-panel" id="stage-2">
         <h3>2. Design e Prototipação Segura</h3>
-        <p class="muted">Atividade 1 (arquitetura, UI, APIs) + escolhas cripto e auth do SSDLC.</p>
+        <p class="muted">
+          Objetivo: projetar a arquitetura da aplicação considerando segurança desde o início, definindo componentes,
+          autenticação, proteção de dados e interfaces antes da implementação.
+        </p>
+
         <div class="grid">
-          <div class="sticky" style="background:var(--green);--rot:1deg">
-            <h4>2.1 Arquitetura</h4>
+
+          <div class="sticky" style="background:var(--violet);--rot:1deg">
+            <h4>2.1 Arquitetura Segura</h4>
             <ul>
-              <li>C4 + zonas de confiança</li>
-              <li>defesa em profundidade</li>
+              <li>Diagrama C4</li>
+              <li>Zonas de confiança</li>
+              <li>Defesa em profundidade</li>
               <li>ADRs de segurança</li>
+              <li>Arquitetura em camadas</li>
             </ul>
           </div>
+
           <div class="sticky" style="background:#c3fae8;--rot:-1deg">
-            <h4>2.2 Modelo de dados</h4>
+            <h4>2.2 Modelagem de Dados</h4>
             <ul>
-              <li>classificação PII</li>
-              <li>hash de senha</li>
-              <li>retenção/expurgo</li>
+              <li>Modelo de dados</li>
+              <li>Classificação PII</li>
+              <li>Retenção e expurgo</li>
+              <li>Mascaramento de dados</li>
+              <li>Dados sensíveis</li>
             </ul>
           </div>
+
           <div class="sticky" style="background:var(--yellow);--rot:.5deg">
-            <h4>2.3 Criptografia ★</h4>
+            <h4>2.3 Proteção de Dados</h4>
             <ul>
               <li>TLS 1.3</li>
               <li>AES-256-GCM</li>
               <li>Argon2id / bcrypt</li>
+              <li>Gestão de chaves</li>
             </ul>
           </div>
-          <div class="sticky" style="background:var(--green);--rot:-.6deg">
-            <h4>2.4 AuthN/AuthZ</h4>
+
+          <div class="sticky" style="background:var(--pink);--rot:-.6deg">
+            <h4>2.4 Autenticação e Autorização</h4>
             <ul>
-              <li>política de senha</li>
-              <li>anti-IDOR</li>
-              <li>sessão segura</li>
+              <li>Política de senha</li>
+              <li>RBAC e menor privilégio</li>
+              <li>Proteção contra IDOR</li>
+              <li>Sessão segura</li>
             </ul>
           </div>
+
           <div class="sticky" style="background:#d3f9d8;--rot:1deg">
-            <h4>2.5 Contratos de API</h4>
+            <h4>2.5 APIs e Integrações</h4>
             <ul>
-              <li>OpenAPI estrito</li>
-              <li>validação whitelist</li>
-              <li>erros sem vazamento</li>
+              <li>OpenAPI</li>
+              <li>Whitelist de entrada</li>
+              <li>Rate Limiting</li>
+              <li>Erros sem vazamento</li>
             </ul>
           </div>
+
           <div class="sticky" style="background:var(--orange);--rot:-.4deg">
-            <h4>2.6 Logging</h4>
+            <h4>2.6 Logging e Auditoria</h4>
             <ul>
-              <li>sem segredos/PII</li>
-              <li>eventos de auth</li>
-              <li>playbook IR</li>
+              <li>Sem segredos ou PII</li>
+              <li>Eventos de autenticação</li>
+              <li>Logs de auditoria</li>
+              <li>Playbook de IR</li>
             </ul>
           </div>
+
+          <div class="sticky" style="background:#b2f2bb;--rot:.7deg">
+            <h4>2.7 Prototipação e UX Segura</h4>
+            <ul>
+              <li>Wireframes e protótipos</li>
+              <li>Fluxos de autenticação</li>
+              <li>Mensagens de erro seguras</li>
+              <li>Validação de formulários</li>
+              <li>Feedback ao usuário</li>
+            </ul>
+          </div>
+
         </div>
-        <div class="note"><strong>Variação (slide):</strong> Rede AES-256 / AES+RSA / 3DES✗ · Senha Argon2id / bcrypt /
-          SHA-256✗</div>
+
+        <div class="note">
+          <strong>Variações:</strong>
+          Comunicação → TLS 1.3 ·
+          Dados → AES-256-GCM ·
+          Senhas → Argon2id / bcrypt ·
+          3DES ✗ · SHA-256 (senha) ✗ · MD5 ✗
+
+          <hr>
+
+          <strong>Referências:</strong>
+          <ul>
+            <li><strong>2.1 Arquitetura Segura:</strong> <a href="https://c4model.com/" target="_blank">C4 Model</a>
+            </li>
+
+            <li><strong>2.1 Arquitetura Segura:</strong> <a
+                href="https://learn.microsoft.com/en-us/azure/architecture/framework/security/"
+                target="_blank">Microsoft Azure Well-Architected Framework - Security</a></li>
+
+            <li><strong>2.2 Modelagem de Dados:</strong> <a
+                href="https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html"
+                target="_blank">OWASP Cryptographic Storage Cheat Sheet</a></li>
+
+            <li><strong>2.3 Proteção de Dados:</strong> <a
+                href="https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html"
+                target="_blank">OWASP TLS Cheat Sheet</a></li>
+
+            <li><strong>2.3 Criptografia:</strong> <a
+                href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+                target="_blank">OWASP Password Storage Cheat Sheet</a></li>
+
+            <li><strong>2.4 Autenticação e Autorização:</strong> <a
+                href="https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+                target="_blank">OWASP Authentication Cheat Sheet</a></li>
+
+            <li><strong>2.4 Controle de Acesso:</strong> <a
+                href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+                target="_blank">OWASP Authorization Cheat Sheet</a></li>
+
+            <li><strong>2.5 APIs:</strong> <a href="https://spec.openapis.org/oas/latest.html" target="_blank">OpenAPI
+                Specification</a></li>
+
+            <li><strong>2.6 Logging:</strong> <a
+                href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html" target="_blank">OWASP
+                Logging Cheat Sheet</a></li>
+
+            <li><strong>SSDLC:</strong> <a href="https://owaspsamm.org/" target="_blank">OWASP SAMM</a> ·
+              <a href="https://csrc.nist.gov/projects/ssdf" target="_blank">NIST SSDF</a> ·
+              <a href="https://www.microsoft.com/securityengineering/sdl" target="_blank">Microsoft SDL</a>
+            </li>
+            <li>
+              <strong>2.7 Prototipação Segura:</strong>
+              <a href="https://cheatsheetseries.owasp.org/cheatsheets/User_Privacy_Protection_Cheat_Sheet.html"
+                target="_blank">
+                OWASP User Privacy Protection Cheat Sheet
+              </a>
+            </li>
+
+            <li>
+              <strong>2.7 Interface Segura:</strong>
+              <a href="https://m3.material.io/" target="_blank">
+                Material Design 3
+              </a>
+            </li>
+
+            <li>
+              <strong>2.7 UX para Plataformas Apple:</strong>
+              <a href="https://developer.apple.com/design/human-interface-guidelines/" target="_blank">
+                Apple Human Interface Guidelines
+              </a>
+            </li>
+          </ul>
+        </div>
       </div>
 
       <!-- Stage 3 -->

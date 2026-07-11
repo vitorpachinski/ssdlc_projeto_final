@@ -489,7 +489,6 @@
     <a href="#lps">Linha de Processo</a>
     <a href="#labs">Labs Seguros</a>
     <a href="#credenciais">Credenciais</a>
-    <a href="#casos">Estudos de Caso</a>
     <a href="#refs">Referências</a>
     <button type="button" id="btnPrint">Imprimir / PDF</button>
   </nav>
@@ -985,12 +984,36 @@
           <hr style="border: none; border-top: 1.5px dashed rgba(0,0,0,0.15); margin: 0.5rem 0;" />
           <strong>Referências:</strong>
           <ul style="margin: 0.25rem 0 0; padding-left: 1.25rem; font-size: 0.95rem;">
-            <li>3.1 Ambiente & secrets: <a href="https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final" target="_blank" rel="noopener">NIST SP 800-53 (Controles de Identificação e Autenticação)</a> · <a href="https://cwe.mitre.org/data/definitions/798.html" target="_blank" rel="noopener">CWE-798 (Credenciais Hardcoded)</a> · <a href="https://www.iso.org/standard/27001" target="_blank" rel="noopener">ISO/IEC 27001 A.8.20 (Proteção de Segredos)</a></li>
-            <li>3.2 Anti-Injection: <a href="https://owasp.org/Top10/A03_2021-Injection/" target="_blank" rel="noopener">OWASP Top 10 A03:2021 (Injection)</a> · <a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank" rel="noopener">MITRE CWE-89 (SQL Injection)</a></li>
-            <li>3.3 Auth segura: <a href="https://owasp.org/Top10/A07_2021-Identification_and_Authentication_Failures/" target="_blank" rel="noopener">OWASP Top 10 A07:2021 (Authentication Failures)</a> · <a href="https://pages.nist.gov/800-63-3/sp800-63b.html" target="_blank" rel="noopener">NIST SP 800-63B (Digital Identity)</a> · <a href="https://cwe.mitre.org/data/definitions/307.html" target="_blank" rel="noopener">CWE-307 (Excessive Authentication Attempts)</a></li>
-            <li>3.4 Dados / LGPD: <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener">LGPD (Lei 13.709/2018 - Arts. 6º, 46-48)</a> · <a href="https://www.iso.org/standard/27001" target="_blank" rel="noopener">ISO/IEC 27001 A.8.11 (Mascaramento de Dados)</a> · <a href="https://www.iso.org/standard/44378.html" target="_blank" rel="noopener">ISO/IEC 27034 (Segurança de Aplicação)</a> · <a href="https://cwe.mitre.org/data/definitions/311.html" target="_blank" rel="noopener">CWE-311 (Falta de Criptografia)</a></li>
-            <li>3.5 Deps / CVE: <a href="https://owasp.org/Top10/A06_2021-Vulnerable_and_Outdated_Components/" target="_blank" rel="noopener">OWASP Top 10 A06:2021 (Vulnerable Components)</a> · <a href="https://csrc.nist.gov/publications/detail/sp/800-218/final" target="_blank" rel="noopener">NIST SSDF SP 800-218 (Secure Framework)</a> · <a href="https://cwe.mitre.org/data/definitions/1395.html" target="_blank" rel="noopener">CWE-1395 (Componente Vulnerável)</a></li>
-            <li>3.6 Review & erros: <a href="https://owasp.org/Top10/A09_2021-Security_Logging_and_Monitoring_Failures/" target="_blank" rel="noopener">OWASP Top 10 A09:2021 (Logging Failures)</a> · <a href="https://cwe.mitre.org/data/definitions/209.html" target="_blank" rel="noopener">CWE-209 (Vazamento de Info em Erro)</a></li>
+            <li>3.1 Ambiente & secrets: <a href="https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final"
+                target="_blank" rel="noopener">NIST SP 800-53 (Controles de Identificação e Autenticação)</a> · <a
+                href="https://cwe.mitre.org/data/definitions/798.html" target="_blank" rel="noopener">CWE-798
+                (Credenciais Hardcoded)</a> · <a href="https://www.iso.org/standard/27001" target="_blank"
+                rel="noopener">ISO/IEC 27001 A.8.20 (Proteção de Segredos)</a></li>
+            <li>3.2 Anti-Injection: <a href="https://owasp.org/Top10/A03_2021-Injection/" target="_blank"
+                rel="noopener">OWASP Top 10 A03:2021 (Injection)</a> · <a
+                href="https://cwe.mitre.org/data/definitions/89.html" target="_blank" rel="noopener">MITRE CWE-89 (SQL
+                Injection)</a></li>
+            <li>3.3 Auth segura: <a href="https://owasp.org/Top10/A07_2021-Identification_and_Authentication_Failures/"
+                target="_blank" rel="noopener">OWASP Top 10 A07:2021 (Authentication Failures)</a> · <a
+                href="https://pages.nist.gov/800-63-3/sp800-63b.html" target="_blank" rel="noopener">NIST SP 800-63B
+                (Digital Identity)</a> · <a href="https://cwe.mitre.org/data/definitions/307.html" target="_blank"
+                rel="noopener">CWE-307 (Excessive Authentication Attempts)</a></li>
+            <li>3.4 Dados / LGPD: <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+                target="_blank" rel="noopener">LGPD (Lei 13.709/2018 - Arts. 6º, 46-48)</a> · <a
+                href="https://www.iso.org/standard/27001" target="_blank" rel="noopener">ISO/IEC 27001 A.8.11
+                (Mascaramento de Dados)</a> · <a href="https://www.iso.org/standard/44378.html" target="_blank"
+                rel="noopener">ISO/IEC 27034 (Segurança de Aplicação)</a> · <a
+                href="https://cwe.mitre.org/data/definitions/311.html" target="_blank" rel="noopener">CWE-311 (Falta de
+                Criptografia)</a></li>
+            <li>3.5 Deps / CVE: <a href="https://owasp.org/Top10/A06_2021-Vulnerable_and_Outdated_Components/"
+                target="_blank" rel="noopener">OWASP Top 10 A06:2021 (Vulnerable Components)</a> · <a
+                href="https://csrc.nist.gov/publications/detail/sp/800-218/final" target="_blank" rel="noopener">NIST
+                SSDF SP 800-218 (Secure Framework)</a> · <a href="https://cwe.mitre.org/data/definitions/1395.html"
+                target="_blank" rel="noopener">CWE-1395 (Componente Vulnerável)</a></li>
+            <li>3.6 Review & erros: <a href="https://owasp.org/Top10/A09_2021-Security_Logging_and_Monitoring_Failures/"
+                target="_blank" rel="noopener">OWASP Top 10 A09:2021 (Logging Failures)</a> · <a
+                href="https://cwe.mitre.org/data/definitions/209.html" target="_blank" rel="noopener">CWE-209 (Vazamento
+                de Info em Erro)</a></li>
           </ul>
         </div>
       </div>
@@ -1068,18 +1091,41 @@
           </div>
         </div>
         <div class="note" style="display: block;">
-          <strong>Ferramentas/Técnicas:</strong> CodeQL / SonarQube (SAST) · OWASP ZAP / Burp Suite (DAST) · Calculadora CVSS
+          <strong>Ferramentas/Técnicas:</strong> CodeQL / SonarQube (SAST) · OWASP ZAP / Burp Suite (DAST) · Calculadora
+          CVSS
           <br />
           <strong>Artefatos:</strong> Relatório SAST · Relatório DAST · Relatório Pentest (CVSS)
           <hr style="border: none; border-top: 1.5px dashed rgba(0,0,0,0.15); margin: 0.5rem 0;" />
           <strong>Referências:</strong>
           <ul style="margin: 0.25rem 0 0; padding-left: 1.25rem; font-size: 0.95rem;">
-            <li>4.1 Plano WSTG/ASVS: <a href="https://owasp.org/www-project-application-security-verification-standard/" target="_blank" rel="noopener">OWASP ASVS (Application Security Verification Standard)</a> · <a href="https://owasp.org/www-project-web-security-testing-guide/" target="_blank" rel="noopener">OWASP WSTG (Web Security Testing Guide)</a> · <a href="https://www.iso.org/standard/44378.html" target="_blank" rel="noopener">ISO/IEC 27034 (Controles de Validação de Segurança)</a></li>
-            <li>4.2 SAST: <a href="https://cwe.mitre.org/" target="_blank" rel="noopener">MITRE CWE (Common Weakness Enumeration)</a> · <a href="https://csrc.nist.gov/publications/detail/sp/800-218/final" target="_blank" rel="noopener">NIST SSDF SP 800-218 (Testes Automatizados de Código)</a></li>
-            <li>4.3 DAST: <a href="https://owasp.org/Top10/A03_2021-Injection/" target="_blank" rel="noopener">OWASP Top 10 A03:2021 (Injection)</a> · <a href="https://cwe.mitre.org/data/definitions/639.html" target="_blank" rel="noopener">CWE-639 (IDOR - Insecure Direct Object Reference)</a> · <a href="https://www.iso.org/standard/27001" target="_blank" rel="noopener">ISO/IEC 27001 A.8.29 (Segurança em Testes de Desenvolvimento)</a></li>
-            <li>4.4 Auth & sessão: <a href="https://owasp.org/Top10/A07_2021-Identification_and_Authentication_Failures/" target="_blank" rel="noopener">OWASP Top 10 A07:2021 (Authentication Failures)</a> · <a href="https://cwe.mitre.org/data/definitions/307.html" target="_blank" rel="noopener">CWE-307 (Ataques de Força Bruta)</a> · <a href="https://cwe.mitre.org/data/definitions/613.html" target="_blank" rel="noopener">CWE-613 (Gerenciamento Incorreto de Sessão)</a></li>
-            <li>4.5 Privacidade: <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener">LGPD (Lei 13.709/2018 - Art. 18 - Direitos do Titular)</a> · <a href="https://cwe.mitre.org/data/definitions/209.html" target="_blank" rel="noopener">CWE-209 (Exposição de Informações Sensíveis em Erros)</a> · <a href="https://www.iso.org/standard/27001" target="_blank" rel="noopener">ISO/IEC 27001 A.8.12 (Exclusão de Dados)</a></li>
-            <li>4.6 Pentest / aceite: <a href="https://www.first.org/cvss/" target="_blank" rel="noopener">CVSS v3/v4 (Common Vulnerability Scoring System)</a> · <a href="https://csrc.nist.gov/publications/detail/sp/800-115/final" target="_blank" rel="noopener">NIST SP 800-115 (Technical Guide to Information Security Testing and Assessment)</a></li>
+            <li>4.1 Plano WSTG/ASVS: <a href="https://owasp.org/www-project-application-security-verification-standard/"
+                target="_blank" rel="noopener">OWASP ASVS (Application Security Verification Standard)</a> · <a
+                href="https://owasp.org/www-project-web-security-testing-guide/" target="_blank" rel="noopener">OWASP
+                WSTG (Web Security Testing Guide)</a> · <a href="https://www.iso.org/standard/44378.html"
+                target="_blank" rel="noopener">ISO/IEC 27034 (Controles de Validação de Segurança)</a></li>
+            <li>4.2 SAST: <a href="https://cwe.mitre.org/" target="_blank" rel="noopener">MITRE CWE (Common Weakness
+                Enumeration)</a> · <a href="https://csrc.nist.gov/publications/detail/sp/800-218/final" target="_blank"
+                rel="noopener">NIST SSDF SP 800-218 (Testes Automatizados de Código)</a></li>
+            <li>4.3 DAST: <a href="https://owasp.org/Top10/A03_2021-Injection/" target="_blank" rel="noopener">OWASP Top
+                10 A03:2021 (Injection)</a> · <a href="https://cwe.mitre.org/data/definitions/639.html" target="_blank"
+                rel="noopener">CWE-639 (IDOR - Insecure Direct Object Reference)</a> · <a
+                href="https://www.iso.org/standard/27001" target="_blank" rel="noopener">ISO/IEC 27001 A.8.29 (Segurança
+                em Testes de Desenvolvimento)</a></li>
+            <li>4.4 Auth & sessão: <a
+                href="https://owasp.org/Top10/A07_2021-Identification_and_Authentication_Failures/" target="_blank"
+                rel="noopener">OWASP Top 10 A07:2021 (Authentication Failures)</a> · <a
+                href="https://cwe.mitre.org/data/definitions/307.html" target="_blank" rel="noopener">CWE-307 (Ataques
+                de Força Bruta)</a> · <a href="https://cwe.mitre.org/data/definitions/613.html" target="_blank"
+                rel="noopener">CWE-613 (Gerenciamento Incorreto de Sessão)</a></li>
+            <li>4.5 Privacidade: <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+                target="_blank" rel="noopener">LGPD (Lei 13.709/2018 - Art. 18 - Direitos do Titular)</a> · <a
+                href="https://cwe.mitre.org/data/definitions/209.html" target="_blank" rel="noopener">CWE-209 (Exposição
+                de Informações Sensíveis em Erros)</a> · <a href="https://www.iso.org/standard/27001" target="_blank"
+                rel="noopener">ISO/IEC 27001 A.8.12 (Exclusão de Dados)</a></li>
+            <li>4.6 Pentest / aceite: <a href="https://www.first.org/cvss/" target="_blank" rel="noopener">CVSS v3/v4
+                (Common Vulnerability Scoring System)</a> · <a
+                href="https://csrc.nist.gov/publications/detail/sp/800-115/final" target="_blank" rel="noopener">NIST SP
+                800-115 (Technical Guide to Information Security Testing and Assessment)</a></li>
           </ul>
         </div>
       </div>
@@ -1420,70 +1466,77 @@ def conectar():
     # usar driver com prepared statements / TLS
     return {"user": user, "password": "***"}  # nunca logar senha
 </code></pre>
-      </section>
-
-      <!-- ===================== CASOS RESUMO ===================== -->
-      <section class="section rough" id="casos">
-        <h2>📋 Atividade 9 — Mapa dos estudos de caso</h2>
-        <table>
-          <thead>
-            <tr>
-              <th>Caso</th>
-              <th>Problema</th>
-              <th>OWASP</th>
-              <th>CWE</th>
-              <th>Controle neste projeto</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>1 Controle de acesso</td>
-              <td>IDOR via parâmetro na URL</td>
-              <td>A01 Broken Access Control</td>
-              <td>CWE-639 / 285</td>
-              <td>Lab Anti-IDOR — valida sessão vs recurso</td>
-            </tr>
-            <tr>
-              <td>2 Senha fraca</td>
-              <td>Aceita 123456; sem limite de tentativas</td>
-              <td>A07 Authentication Failures</td>
-              <td>CWE-521 / 307</td>
-              <td>Lab Senha & brute-force</td>
-            </tr>
-            <tr>
-              <td>3 Mensagem de erro</td>
-              <td>Vaza host DB, tabelas, stack</td>
-              <td>A05 Security Misconfiguration</td>
-              <td>CWE-209</td>
-              <td>Lab Erros seguros</td>
-            </tr>
-            <tr>
-              <td>4 Sessão</td>
-              <td>“Voltar” após logout ainda mostra área restrita</td>
-              <td>A07 / A01</td>
-              <td>CWE-613</td>
-              <td>Lab Sessão / logout</td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
 
       <!-- ===================== REFS ===================== -->
       <section class="section rough" id="refs">
         <h2>📚 Referências</h2>
         <ul>
-          <li>OWASP Top 10 · ASVS · Testing Guide (WSTG) · Cheat Sheets</li>
-          <li>MITRE CWE (89, 209, 285, 307, 521, 613, 639) · CVE / NVD / CISA KEV</li>
-          <li>NIST SSDF (SP 800-218) · SP 800-63B · SP 800-88</li>
-          <li>ISO/IEC 27001 · 27034 · SEI CERT Coding Standards</li>
-          <li>LGPD (Lei 13.709/2018) — Arts. 6º, 46–48</li>
-          <li>Python Keyring — cofre de credenciais do SO</li>
+          <li>
+            <a href="https://owasp.org/www-project-top-ten/" target="_blank">OWASP Top 10</a> ·
+            <a href="https://owasp.org/www-project-application-security-verification-standard/" target="_blank">OWASP
+              ASVS</a> ·
+            <a href="https://owasp.org/www-project-web-security-testing-guide/" target="_blank">OWASP WSTG</a> ·
+            <a href="https://cheatsheetseries.owasp.org/" target="_blank">OWASP Cheat Sheets</a> ·
+            <a href="https://owaspsamm.org/" target="_blank">OWASP SAMM</a> ·
+            <a href="https://owasp.org/www-community/Threat_Modeling_Process" target="_blank">OWASP Threat Modeling</a>
+          </li>
+
+          <li>
+            <a href="https://csrc.nist.gov/projects/ssdf" target="_blank">NIST SSDF</a> ·
+            <a href="https://csrc.nist.gov/publications/detail/sp/800-218/final" target="_blank">NIST SP 800-218</a> ·
+            <a href="https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final" target="_blank">NIST SP 800-53</a>
+            ·
+            <a href="https://pages.nist.gov/800-63-3/sp800-63b.html" target="_blank">NIST SP 800-63B</a> ·
+            <a href="https://csrc.nist.gov/publications/detail/sp/800-115/final" target="_blank">NIST SP 800-115</a> ·
+            <a href="https://csrc.nist.gov/pubs/sp/800/61/r2/final" target="_blank">NIST SP 800-61</a> ·
+            <a href="https://nvd.nist.gov/" target="_blank">National Vulnerability Database (NVD)</a>
+          </li>
+
+          <li>
+            <a href="https://cwe.mitre.org/" target="_blank">MITRE CWE</a> ·
+            <a href="https://capec.mitre.org/" target="_blank">MITRE CAPEC</a> ·
+            <a href="https://www.first.org/cvss/" target="_blank">CVSS</a> ·
+            <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">CISA Known Exploited
+              Vulnerabilities (KEV)</a>
+          </li>
+
+          <li>
+            <a href="https://www.iso.org/standard/27001" target="_blank">ISO/IEC 27001</a> ·
+            <a href="https://www.iso.org/standard/44378.html" target="_blank">ISO/IEC 27034</a> ·
+            <a href="https://www.iso.org/standard/71670.html" target="_blank">ISO/IEC 27701</a>
+          </li>
+
+          <li>
+            <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank">Lei Geral
+              de Proteção de Dados (LGPD)</a> ·
+            <a href="https://www.gov.br/anpd/" target="_blank">ANPD</a> ·
+            ROPA (Registro das Operações de Tratamento)
+          </li>
+
+          <li>
+            <a href="https://www.microsoft.com/en-us/securityengineering/sdl" target="_blank">Microsoft Security
+              Development Lifecycle (SDL)</a> ·
+            <a href="https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats"
+              target="_blank">Microsoft STRIDE</a> ·
+            <a href="https://learn.microsoft.com/en-us/azure/architecture/framework/security/" target="_blank">Azure
+              Well-Architected Framework – Security</a>
+          </li>
+
+          <li>
+            <a href="https://spec.openapis.org/oas/latest.html" target="_blank">OpenAPI Specification</a> ·
+            <a href="https://c4model.com/" target="_blank">C4 Model</a>
+          </li>
+
+          <li>
+            <a href="https://developer.apple.com/design/human-interface-guidelines/" target="_blank">Apple Human
+              Interface Guidelines</a> ·
+            <a href="https://m3.material.io/" target="_blank">Material Design 3</a>
+          </li>
         </ul>
-        <p class="muted">Documentação de rastreabilidade: <span class="mono">RASTREABILIDADE-ATIVIDADES.md</span></p>
       </section>
   </main>
 
-  <footer>Projeto Final · LPS-SSDLC · estilo Excalidraw · uso educacional · sem backend</footer>
+  <footer>Projeto Final · LPS-SSDLC · </footer>
 
   <script>
     (function () {

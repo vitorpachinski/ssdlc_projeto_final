@@ -914,51 +914,84 @@
           <div class="sticky" style="background:var(--violet);--rot:-1deg">
             <h4>3.1 Ambiente & secrets</h4>
             <ul>
-              <li>Keyring / Vault</li>
-              <li>.env no .gitignore</li>
-              <li>sem hardcode</li>
+              <li>Instalação do Keyring local</li>
+              <li>Integração com cofre do SO</li>
+              <li>Padronização do arquivo .env</li>
+              <li>Configuração do .gitignore</li>
+              <li>Varredura pré-commit de chaves</li>
+              <li>Code Review focado em segredos</li>
             </ul>
           </div>
           <div class="sticky" style="background:#e5dbff;--rot:1deg">
             <h4>3.2 Anti-Injection</h4>
             <ul>
-              <li>prepared statements</li>
-              <li>ORM / query builder</li>
-              <li>SonarLint / SAST</li>
+              <li>Parametrização de queries SQL</li>
+              <li>Uso de ORM / Query Builder</li>
+              <li>Abstração da camada de dados</li>
+              <li>Instalação do SonarLint na IDE</li>
+              <li>Testes de input com controle</li>
+              <li>Tipagem estrita de banco</li>
             </ul>
           </div>
           <div class="sticky" style="background:var(--violet);--rot:-.4deg">
             <h4>3.3 Auth segura</h4>
             <ul>
-              <li>senha forte</li>
-              <li>rate limit</li>
-              <li>checagem AuthZ</li>
+              <li>Políticas de complexidade</li>
+              <li>Hashing (Argon2 / bcrypt)</li>
+              <li>Limite de tentativas (Rate Limit)</li>
+              <li>Validação de rotas com RBAC</li>
+              <li>Expiração de tokens no servidor</li>
+              <li>Proteção contra fixação de sessão</li>
             </ul>
           </div>
           <div class="sticky" style="background:var(--green);--rot:.7deg">
             <h4>3.4 Dados / LGPD</h4>
             <ul>
-              <li>minimização</li>
-              <li>mascaramento</li>
-              <li>HTTPS</li>
+              <li>Mapeamento de dados PII</li>
+              <li>Minimização de campos</li>
+              <li>Mascaramento dinâmico de PII</li>
+              <li>Criptografia em repouso</li>
+              <li>HTTPS forçado com TLS</li>
+              <li>Exclusão/anonimização do usuário</li>
             </ul>
           </div>
           <div class="sticky" style="background:var(--pink);--rot:-1deg">
             <h4>3.5 Deps / CVE</h4>
             <ul>
-              <li>SCA</li>
-              <li>SBOM</li>
-              <li>patch SLA</li>
+              <li>Varredura automática de SCA</li>
+              <li>Geração de manifesto SBOM</li>
+              <li>SLA interno para patches</li>
+              <li>Bloqueio de build por CVE</li>
+              <li>Atualização controlada</li>
+              <li>Monitoramento ativo de CVEs</li>
             </ul>
           </div>
           <div class="sticky" style="background:#d0bfff;--rot:.4deg">
             <h4>3.6 Review & erros</h4>
             <ul>
-              <li>PR checklist</li>
-              <li>erros genéricos</li>
-              <li>logs técnicos</li>
+              <li>Checklist de PR em segurança</li>
+              <li>Captura segura de exceções</li>
+              <li>Mensagens de erro genéricas</li>
+              <li>Sanitização de logs técnicos</li>
+              <li>Logging centralizado</li>
+              <li>Code Review por pares final</li>
             </ul>
           </div>
+        </div>
+        <div class="note" style="display: block;">
+          <strong>Ferramentas/Técnicas:</strong> Python Keyring · ORM / SQL Parameterization · SCA (Snyk)
+          <br />
+          <strong>Artefatos:</strong> Cofre de credenciais local · Código-fonte parametrizado · Relatório SCA
+          <hr style="border: none; border-top: 1.5px dashed rgba(0,0,0,0.15); margin: 0.5rem 0;" />
+          <strong>Referências:</strong>
+          <ul style="margin: 0.25rem 0 0; padding-left: 1.25rem; font-size: 0.95rem;">
+            <li>3.1 Ambiente & secrets: <a href="https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final" target="_blank" rel="noopener">NIST SP 800-53 (Controles de Identificação e Autenticação)</a> · <a href="https://cwe.mitre.org/data/definitions/798.html" target="_blank" rel="noopener">CWE-798 (Credenciais Hardcoded)</a> · <a href="https://www.iso.org/standard/27001" target="_blank" rel="noopener">ISO/IEC 27001 A.8.20 (Proteção de Segredos)</a></li>
+            <li>3.2 Anti-Injection: <a href="https://owasp.org/Top10/A03_2021-Injection/" target="_blank" rel="noopener">OWASP Top 10 A03:2021 (Injection)</a> · <a href="https://cwe.mitre.org/data/definitions/89.html" target="_blank" rel="noopener">MITRE CWE-89 (SQL Injection)</a></li>
+            <li>3.3 Auth segura: <a href="https://owasp.org/Top10/A07_2021-Identification_and_Authentication_Failures/" target="_blank" rel="noopener">OWASP Top 10 A07:2021 (Authentication Failures)</a> · <a href="https://pages.nist.gov/800-63-3/sp800-63b.html" target="_blank" rel="noopener">NIST SP 800-63B (Digital Identity)</a> · <a href="https://cwe.mitre.org/data/definitions/307.html" target="_blank" rel="noopener">CWE-307 (Excessive Authentication Attempts)</a></li>
+            <li>3.4 Dados / LGPD: <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener">LGPD (Lei 13.709/2018 - Arts. 6º, 46-48)</a> · <a href="https://www.iso.org/standard/27001" target="_blank" rel="noopener">ISO/IEC 27001 A.8.11 (Mascaramento de Dados)</a> · <a href="https://www.iso.org/standard/44378.html" target="_blank" rel="noopener">ISO/IEC 27034 (Segurança de Aplicação)</a> · <a href="https://cwe.mitre.org/data/definitions/311.html" target="_blank" rel="noopener">CWE-311 (Falta de Criptografia)</a></li>
+            <li>3.5 Deps / CVE: <a href="https://owasp.org/Top10/A06_2021-Vulnerable_and_Outdated_Components/" target="_blank" rel="noopener">OWASP Top 10 A06:2021 (Vulnerable Components)</a> · <a href="https://csrc.nist.gov/publications/detail/sp/800-218/final" target="_blank" rel="noopener">NIST SSDF SP 800-218 (Secure Framework)</a> · <a href="https://cwe.mitre.org/data/definitions/1395.html" target="_blank" rel="noopener">CWE-1395 (Componente Vulnerável)</a></li>
+            <li>3.6 Review & erros: <a href="https://owasp.org/Top10/A09_2021-Security_Logging_and_Monitoring_Failures/" target="_blank" rel="noopener">OWASP Top 10 A09:2021 (Logging Failures)</a> · <a href="https://cwe.mitre.org/data/definitions/209.html" target="_blank" rel="noopener">CWE-209 (Vazamento de Info em Erro)</a></li>
+          </ul>
         </div>
       </div>
 
@@ -970,46 +1003,84 @@
           <div class="sticky" style="background:var(--orange);--rot:1deg">
             <h4>4.1 Plano WSTG/ASVS</h4>
             <ul>
-              <li>casos negativos</li>
-              <li>dados sintéticos</li>
+              <li>Plano de testes baseado no ASVS</li>
+              <li>Criação de casos negativos</li>
+              <li>Geração de dados sintéticos</li>
+              <li>Testes em APIs expostas</li>
+              <li>Definição do escopo do Pentest</li>
+              <li>Alinhamento ao framework WSTG</li>
             </ul>
           </div>
           <div class="sticky" style="background:#ffe8cc;--rot:-1deg">
             <h4>4.2 SAST</h4>
             <ul>
-              <li>CodeQL / Sonar</li>
-              <li>CWE tagging</li>
+              <li>Configuração de SAST no CI/CD</li>
+              <li>Regras customizadas de varredura</li>
+              <li>Mapeamento automático de CWEs</li>
+              <li>Triagem de falsos positivos</li>
+              <li>Bloqueio por gravidade alta</li>
+              <li>Revisão pós-build de relatórios</li>
             </ul>
           </div>
           <div class="sticky" style="background:var(--orange);--rot:.5deg">
             <h4>4.3 DAST</h4>
             <ul>
-              <li>ZAP / Burp</li>
-              <li>IDOR / Injection</li>
+              <li>Configuração de DAST</li>
+              <li>Varreduras de spidering de URLs</li>
+              <li>Simulação de payloads (Injeção/XSS)</li>
+              <li>Testes focados em IDOR</li>
+              <li>Análise de tráfego HTTP/HTTPS</li>
+              <li>Relatório de falhas em runtime</li>
             </ul>
           </div>
           <div class="sticky" style="background:#ffd8a8;--rot:-.7deg">
             <h4>4.4 Auth & sessão</h4>
             <ul>
-              <li>senha fraca</li>
-              <li>brute force</li>
-              <li>logout/cache</li>
+              <li>Testes de dicionário / brute force</li>
+              <li>Validação de IDs de sessão seguros</li>
+              <li>Teste de expiração por inatividade</li>
+              <li>Validação de limpeza no logout</li>
+              <li>Testes de flags de cookies de sessão</li>
+              <li>Validação de recuperação de senha</li>
             </ul>
           </div>
           <div class="sticky" style="background:var(--green);--rot:1deg">
             <h4>4.5 Privacidade</h4>
             <ul>
-              <li>PII em erro/log?</li>
-              <li>LGPD Art.18</li>
+              <li>Auditoria de logs por vazamento PII</li>
+              <li>Validação de direitos LGPD (Art. 18)</li>
+              <li>Verificação de segredos em URLs</li>
+              <li>Validação de isolamento multi-tenant</li>
+              <li>Validação de integridade de logs</li>
+              <li>Revisão de termos de consentimento</li>
             </ul>
           </div>
           <div class="sticky" style="background:var(--pink);--rot:-.3deg">
             <h4>4.6 Pentest / aceite</h4>
             <ul>
-              <li>CVSS</li>
-              <li>sign-off</li>
+              <li>Pentest manual de lógica de negócio</li>
+              <li>Pontuação de vulnerabilidade CVSS</li>
+              <li>Alinhamento sobre mitigações</li>
+              <li>Execução de retestes de segurança</li>
+              <li>Apresentação de risco para líderes</li>
+              <li>Emissão e assinatura do Sign-off</li>
             </ul>
           </div>
+        </div>
+        <div class="note" style="display: block;">
+          <strong>Ferramentas/Técnicas:</strong> CodeQL / SonarQube (SAST) · OWASP ZAP / Burp Suite (DAST) · Calculadora CVSS
+          <br />
+          <strong>Artefatos:</strong> Relatório SAST · Relatório DAST · Relatório Pentest (CVSS)
+          <hr style="border: none; border-top: 1.5px dashed rgba(0,0,0,0.15); margin: 0.5rem 0;" />
+          <strong>Referências:</strong>
+          <ul style="margin: 0.25rem 0 0; padding-left: 1.25rem; font-size: 0.95rem;">
+            <li>4.1 Plano WSTG/ASVS: <a href="https://owasp.org/www-project-application-security-verification-standard/" target="_blank" rel="noopener">OWASP ASVS (Application Security Verification Standard)</a> · <a href="https://owasp.org/www-project-web-security-testing-guide/" target="_blank" rel="noopener">OWASP WSTG (Web Security Testing Guide)</a> · <a href="https://www.iso.org/standard/44378.html" target="_blank" rel="noopener">ISO/IEC 27034 (Controles de Validação de Segurança)</a></li>
+            <li>4.2 SAST: <a href="https://cwe.mitre.org/" target="_blank" rel="noopener">MITRE CWE (Common Weakness Enumeration)</a> · <a href="https://csrc.nist.gov/publications/detail/sp/800-218/final" target="_blank" rel="noopener">NIST SSDF SP 800-218 (Testes Automatizados de Código)</a></li>
+            <li>4.3 DAST: <a href="https://owasp.org/Top10/A03_2021-Injection/" target="_blank" rel="noopener">OWASP Top 10 A03:2021 (Injection)</a> · <a href="https://cwe.mitre.org/data/definitions/639.html" target="_blank" rel="noopener">CWE-639 (IDOR - Insecure Direct Object Reference)</a> · <a href="https://www.iso.org/standard/27001" target="_blank" rel="noopener">ISO/IEC 27001 A.8.29 (Segurança em Testes de Desenvolvimento)</a></li>
+            <li>4.4 Auth & sessão: <a href="https://owasp.org/Top10/A07_2021-Identification_and_Authentication_Failures/" target="_blank" rel="noopener">OWASP Top 10 A07:2021 (Authentication Failures)</a> · <a href="https://cwe.mitre.org/data/definitions/307.html" target="_blank" rel="noopener">CWE-307 (Ataques de Força Bruta)</a> · <a href="https://cwe.mitre.org/data/definitions/613.html" target="_blank" rel="noopener">CWE-613 (Gerenciamento Incorreto de Sessão)</a></li>
+            <li>4.5 Privacidade: <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener">LGPD (Lei 13.709/2018 - Art. 18 - Direitos do Titular)</a> · <a href="https://cwe.mitre.org/data/definitions/209.html" target="_blank" rel="noopener">CWE-209 (Exposição de Informações Sensíveis em Erros)</a> · <a href="https://www.iso.org/standard/27001" target="_blank" rel="noopener">ISO/IEC 27001 A.8.12 (Exclusão de Dados)</a></li>
+            <li>4.6 Pentest / aceite: <a href="https://www.first.org/cvss/" target="_blank" rel="noopener">CVSS v3/v4 (Common Vulnerability Scoring System)</a> · <a href="https://csrc.nist.gov/publications/detail/sp/800-115/final" target="_blank" rel="noopener">NIST SP 800-115 (Technical Guide to Information Security Testing and Assessment)</a></li>
+          </ul>
         </div>
       </div>
 

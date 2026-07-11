@@ -1,156 +1,488 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none';" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none';" />
   <meta name="referrer" content="no-referrer" />
-  <title>Projeto Final LPS-SSDLC — Equipe Gabriela, Pedro, Vitor, Raphael</title>
+  <title>Projeto Final LPS-SSDLC — Equipe Pedro, Vitor, Raphael</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Patrick+Hand&display=swap"
+    rel="stylesheet" />
   <style>
     :root {
-      --ink: #1e1e1e; --muted: #5a5a5a; --paper: #f7f5ef; --grid: #e4e1d6;
-      --stroke: #1e1e1e; --yellow: #ffec99; --blue: #a5d8ff; --green: #b2f2bb;
-      --orange: #ffd8a8; --pink: #ffc9c9; --violet: #d0bfff; --cyan: #99e9f2; --gray: #e9ecef;
-      --ok: #2f9e44; --bad: #c92a2a;
+      --ink: #1e1e1e;
+      --muted: #5a5a5a;
+      --paper: #f7f5ef;
+      --grid: #e4e1d6;
+      --stroke: #1e1e1e;
+      --yellow: #ffec99;
+      --blue: #a5d8ff;
+      --green: #b2f2bb;
+      --orange: #ffd8a8;
+      --pink: #ffc9c9;
+      --violet: #d0bfff;
+      --cyan: #99e9f2;
+      --gray: #e9ecef;
+      --ok: #2f9e44;
+      --bad: #c92a2a;
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      margin: 0; color: var(--ink);
+      margin: 0;
+      color: var(--ink);
       font-family: "Patrick Hand", "Comic Sans MS", cursive;
       background: var(--paper);
       background-image: radial-gradient(var(--grid) 1.15px, transparent 1.15px);
       background-size: 22px 22px;
       line-height: 1.4;
     }
+
     .rough {
       border: 2.5px solid var(--stroke);
       border-radius: 16px 18px 14px 20px / 18px 14px 20px 16px;
       background: #fff;
-      box-shadow: 3px 3px 0 rgba(0,0,0,.06);
+      box-shadow: 3px 3px 0 rgba(0, 0, 0, .06);
       position: relative;
     }
+
     .rough::after {
-      content: ""; position: absolute; inset: 3px;
-      border: 1.4px solid rgba(0,0,0,.08); border-radius: inherit; pointer-events: none;
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border: 1.4px solid rgba(0, 0, 0, .08);
+      border-radius: inherit;
+      pointer-events: none;
     }
+
     .nav {
-      position: sticky; top: 0; z-index: 50;
-      display: flex; flex-wrap: wrap; gap: .45rem; align-items: center;
-      padding: .65rem 1rem; background: rgba(247,245,239,.94);
-      border-bottom: 2px solid #d9d3c4; backdrop-filter: blur(6px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem;
+      align-items: center;
+      padding: .65rem 1rem;
+      background: rgba(247, 245, 239, .94);
+      border-bottom: 2px solid #d9d3c4;
+      backdrop-filter: blur(6px);
     }
-    .nav strong { font-family: Caveat, cursive; font-size: 1.55rem; margin-right: .4rem; }
-    .nav a, .nav button {
-      font: inherit; font-size: 1.05rem; text-decoration: none; color: var(--ink);
-      background: #fff; border: 2px solid var(--stroke); border-radius: 999px;
-      padding: .2rem .7rem; cursor: pointer;
+
+    .nav strong {
+      font-family: Caveat, cursive;
+      font-size: 1.55rem;
+      margin-right: .4rem;
     }
-    .nav a:hover, .nav button:hover { background: var(--yellow); }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 1.2rem 1rem 3rem; }
+
+    .nav a,
+    .nav button {
+      font: inherit;
+      font-size: 1.05rem;
+      text-decoration: none;
+      color: var(--ink);
+      background: #fff;
+      border: 2px solid var(--stroke);
+      border-radius: 999px;
+      padding: .2rem .7rem;
+      cursor: pointer;
+    }
+
+    .nav a:hover,
+    .nav button:hover {
+      background: var(--yellow);
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.2rem 1rem 3rem;
+    }
+
     .hero {
-      background: var(--yellow); padding: 1.2rem 1.4rem; margin-bottom: 1.2rem;
+      background: var(--yellow);
+      padding: 1.2rem 1.4rem;
+      margin-bottom: 1.2rem;
       transform: rotate(-.5deg);
     }
-    .hero h1 { margin: 0; font-family: Caveat, cursive; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.05; }
-    .hero p { margin: .4rem 0 0; font-size: 1.2rem; color: var(--muted); }
-    .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .8rem; }
+
+    .hero h1 {
+      margin: 0;
+      font-family: Caveat, cursive;
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.05;
+    }
+
+    .hero p {
+      margin: .4rem 0 0;
+      font-size: 1.2rem;
+      color: var(--muted);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+      margin-top: .8rem;
+    }
+
     .chip {
-      border: 2px solid var(--stroke); border-radius: 999px; padding: .15rem .65rem;
-      font-size: 1rem; background: #fff; transform: rotate(var(--r, 0deg));
+      border: 2px solid var(--stroke);
+      border-radius: 999px;
+      padding: .15rem .65rem;
+      font-size: 1rem;
+      background: #fff;
+      transform: rotate(var(--r, 0deg));
     }
-    .section { margin: 1.6rem 0; padding: 1rem 1.1rem 1.2rem; }
+
+    .section {
+      margin: 1.6rem 0;
+      padding: 1rem 1.1rem 1.2rem;
+    }
+
     .section h2 {
-      margin: 0 0 .7rem; font-family: Caveat, cursive; font-size: 2rem;
-      border-bottom: 2.5px dashed #cfc8b8; padding-bottom: .35rem;
+      margin: 0 0 .7rem;
+      font-family: Caveat, cursive;
+      font-size: 2rem;
+      border-bottom: 2.5px dashed #cfc8b8;
+      padding-bottom: .35rem;
     }
-    .section h3 { font-family: Caveat, cursive; font-size: 1.55rem; margin: 1rem 0 .45rem; }
-    .muted { color: var(--muted); }
+
+    .section h3 {
+      font-family: Caveat, cursive;
+      font-size: 1.55rem;
+      margin: 1rem 0 .45rem;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
     .flow {
-      display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; justify-content: center;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem;
+      align-items: center;
+      justify-content: center;
       margin: 1rem 0 1.2rem;
     }
+
     .pill {
-      min-width: 118px; text-align: center; padding: .7rem .75rem; cursor: pointer;
-      user-select: none; transition: transform .15s ease;
+      min-width: 118px;
+      text-align: center;
+      padding: .7rem .75rem;
+      cursor: pointer;
+      user-select: none;
+      transition: transform .15s ease;
     }
-    .pill:hover, .pill.active { transform: translateY(-3px) rotate(var(--t, 0deg)); box-shadow: 5px 6px 0 rgba(0,0,0,.08); }
-    .pill .n { display: block; font-size: .9rem; color: var(--muted); }
-    .pill .t { display: block; font-family: Caveat, cursive; font-size: 1.45rem; font-weight: 700; }
-    .arr { font-size: 1.4rem; }
-    .s1{background:var(--blue);--t:-1deg;transform:rotate(-1deg)}
-    .s2{background:var(--green);--t:1deg;transform:rotate(1deg)}
-    .s3{background:var(--violet);--t:-.8deg;transform:rotate(-.8deg)}
-    .s4{background:var(--orange);--t:1.2deg;transform:rotate(1.2deg)}
-    .s5{background:var(--cyan);--t:-.5deg;transform:rotate(-.5deg)}
-    .s6{background:var(--pink);--t:1deg;transform:rotate(1deg)}
-    .s7{background:var(--gray);--t:-.9deg;transform:rotate(-.9deg)}
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .75rem; }
+
+    .pill:hover,
+    .pill.active {
+      transform: translateY(-3px) rotate(var(--t, 0deg));
+      box-shadow: 5px 6px 0 rgba(0, 0, 0, .08);
+    }
+
+    .pill .n {
+      display: block;
+      font-size: .9rem;
+      color: var(--muted);
+    }
+
+    .pill .t {
+      display: block;
+      font-family: Caveat, cursive;
+      font-size: 1.45rem;
+      font-weight: 700;
+    }
+
+    .arr {
+      font-size: 1.4rem;
+    }
+
+    .s1 {
+      background: var(--blue);
+      --t: -1deg;
+      transform: rotate(-1deg)
+    }
+
+    .s2 {
+      background: var(--green);
+      --t: 1deg;
+      transform: rotate(1deg)
+    }
+
+    .s3 {
+      background: var(--violet);
+      --t: -.8deg;
+      transform: rotate(-.8deg)
+    }
+
+    .s4 {
+      background: var(--orange);
+      --t: 1.2deg;
+      transform: rotate(1.2deg)
+    }
+
+    .s5 {
+      background: var(--cyan);
+      --t: -.5deg;
+      transform: rotate(-.5deg)
+    }
+
+    .s6 {
+      background: var(--pink);
+      --t: 1deg;
+      transform: rotate(1deg)
+    }
+
+    .s7 {
+      background: var(--gray);
+      --t: -.9deg;
+      transform: rotate(-.9deg)
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: .75rem;
+    }
+
     .sticky {
-      padding: .7rem .75rem; border: 2px solid var(--stroke);
+      padding: .7rem .75rem;
+      border: 2px solid var(--stroke);
       border-radius: 4px 16px 8px 12px / 12px 6px 14px 8px;
-      box-shadow: 3px 4px 0 rgba(0,0,0,.06); transform: rotate(var(--rot,0deg));
+      box-shadow: 3px 4px 0 rgba(0, 0, 0, .06);
+      transform: rotate(var(--rot, 0deg));
       min-height: 140px;
     }
-    .sticky h4 { margin: 0 0 .35rem; font-family: Caveat, cursive; font-size: 1.3rem; border-bottom: 2px solid rgba(0,0,0,.1); }
-    .sticky ul { margin: 0; padding-left: 1.05rem; font-size: 1.02rem; }
-    .stage-panel { display: none; margin-top: .8rem; }
-    .stage-panel.on { display: block; animation: pop .22s ease; }
-    @keyframes pop { from { opacity: 0; transform: translateY(6px);} to { opacity:1; transform:none;} }
+
+    .sticky h4 {
+      margin: 0 0 .35rem;
+      font-family: Caveat, cursive;
+      font-size: 1.3rem;
+      border-bottom: 2px solid rgba(0, 0, 0, .1);
+    }
+
+    .sticky ul {
+      margin: 0;
+      padding-left: 1.05rem;
+      font-size: 1.02rem;
+    }
+
+    .stage-panel {
+      display: none;
+      margin-top: .8rem;
+    }
+
+    .stage-panel.on {
+      display: block;
+      animation: pop .22s ease;
+    }
+
+    @keyframes pop {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
     .lab {
-      display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; margin-top: .6rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .9rem;
+      margin-top: .6rem;
     }
+
     @media (max-width: 820px) {
-      .lab { grid-template-columns: 1fr; }
-      .arr { display: none; }
+      .lab {
+        grid-template-columns: 1fr;
+      }
+
+      .arr {
+        display: none;
+      }
     }
-    .box { padding: .85rem; background: #fffef8; }
-    .box.bad { background: #fff5f5; }
-    .box.ok { background: #ebfbee; }
-    label { display: block; margin: .45rem 0 .15rem; font-size: 1.05rem; }
-    input, select, textarea, button.action {
-      font: inherit; font-size: 1.05rem; width: 100%;
-      border: 2px solid var(--stroke); border-radius: 10px; padding: .45rem .6rem; background: #fff;
+
+    .box {
+      padding: .85rem;
+      background: #fffef8;
     }
-    button.action { cursor: pointer; background: var(--yellow); margin-top: .55rem; width: auto; padding: .4rem .9rem; }
-    button.action.secondary { background: #fff; }
-    button.action.danger { background: var(--pink); }
+
+    .box.bad {
+      background: #fff5f5;
+    }
+
+    .box.ok {
+      background: #ebfbee;
+    }
+
+    label {
+      display: block;
+      margin: .45rem 0 .15rem;
+      font-size: 1.05rem;
+    }
+
+    input,
+    select,
+    textarea,
+    button.action {
+      font: inherit;
+      font-size: 1.05rem;
+      width: 100%;
+      border: 2px solid var(--stroke);
+      border-radius: 10px;
+      padding: .45rem .6rem;
+      background: #fff;
+    }
+
+    button.action {
+      cursor: pointer;
+      background: var(--yellow);
+      margin-top: .55rem;
+      width: auto;
+      padding: .4rem .9rem;
+    }
+
+    button.action.secondary {
+      background: #fff;
+    }
+
+    button.action.danger {
+      background: var(--pink);
+    }
+
     .out {
-      margin-top: .6rem; padding: .55rem .7rem; border: 2px dashed #bbb;
-      border-radius: 10px; min-height: 2.4rem; white-space: pre-wrap; word-break: break-word;
-      font-size: 1.02rem; background: #fafafa;
+      margin-top: .6rem;
+      padding: .55rem .7rem;
+      border: 2px dashed #bbb;
+      border-radius: 10px;
+      min-height: 2.4rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 1.02rem;
+      background: #fafafa;
     }
+
     .badge {
-      display: inline-block; border: 2px solid var(--stroke); border-radius: 999px;
-      padding: .05rem .55rem; font-size: .95rem; margin-right: .25rem;
+      display: inline-block;
+      border: 2px solid var(--stroke);
+      border-radius: 999px;
+      padding: .05rem .55rem;
+      font-size: .95rem;
+      margin-right: .25rem;
     }
-    .badge.ok { background: #b2f2bb; }
-    .badge.bad { background: #ffc9c9; }
-    .badge.info { background: #a5d8ff; }
-    table { width: 100%; border-collapse: collapse; font-size: 1.02rem; margin: .5rem 0; }
-    th, td { border: 2px solid #d0cbc0; padding: .4rem .5rem; text-align: left; vertical-align: top; }
-    th { background: #f0ebe0; }
+
+    .badge.ok {
+      background: #b2f2bb;
+    }
+
+    .badge.bad {
+      background: #ffc9c9;
+    }
+
+    .badge.info {
+      background: #a5d8ff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 1.02rem;
+      margin: .5rem 0;
+    }
+
+    th,
+    td {
+      border: 2px solid #d0cbc0;
+      padding: .4rem .5rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f0ebe0;
+    }
+
     .note {
-      display: inline-block; margin-top: .7rem; padding: .55rem .8rem;
-      background: var(--yellow); border: 2px solid var(--stroke);
-      border-radius: 12px 16px 10px 18px / 16px 10px 18px 12px; font-size: 1.1rem;
+      display: inline-block;
+      margin-top: .7rem;
+      padding: .55rem .8rem;
+      background: var(--yellow);
+      border: 2px solid var(--stroke);
+      border-radius: 12px 16px 10px 18px / 16px 10px 18px 12px;
+      font-size: 1.1rem;
     }
-    .tabs { display: flex; flex-wrap: wrap; gap: .35rem; margin: .6rem 0; }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem;
+      margin: .6rem 0;
+    }
+
     .tabs button {
-      font: inherit; border: 2px solid var(--stroke); background: #fff; border-radius: 999px;
-      padding: .25rem .7rem; cursor: pointer;
+      font: inherit;
+      border: 2px solid var(--stroke);
+      background: #fff;
+      border-radius: 999px;
+      padding: .25rem .7rem;
+      cursor: pointer;
     }
-    .tabs button.on { background: var(--violet); }
-    .lab-panel { display: none; }
-    .lab-panel.on { display: block; }
-    code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .92em; }
-    footer { text-align: center; color: var(--muted); padding: 1.5rem; font-size: 1.05rem; }
-    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0; }
+
+    .tabs button.on {
+      background: var(--violet);
+    }
+
+    .lab-panel {
+      display: none;
+    }
+
+    .lab-panel.on {
+      display: block;
+    }
+
+    code,
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: .92em;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 1.5rem;
+      font-size: 1.05rem;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
   </style>
 </head>
+
 <body>
   <nav class="nav" aria-label="Navegação principal">
     <strong>✏️ Projeto Final LPS-SSDLC</strong>
@@ -166,7 +498,8 @@
     <header class="hero rough">
       <h1>Linha de Processo de Software Seguro</h1>
       <p>Projeto final unificado · SSDLC + práticas das Atividades 1, 2, 3–6 (Keyring) e 9</p>
-      <p><strong>Equipe:</strong> Gabriela Lustosa Soares · Pedro Henrique Lopes · Vitor Henrique Pachinski · Raphael Anderson Schelian</p>
+      <p><strong>Equipe:</strong> Gabriela Lustosa Soares · Pedro Henrique Lopes · Vitor Henrique Pachinski · Raphael
+        Anderson Schelian</p>
       <p class="muted">PUC · Sicredi Planalto das Águas · Desenvolvimento Seguro · 2026</p>
       <div class="chips">
         <span class="chip" style="--r:-1deg;background:var(--blue)">OWASP</span>
@@ -181,7 +514,8 @@
     <!-- ===================== LPS ===================== -->
     <section class="section rough" id="lps">
       <h2>🗺️ Linha de Processo (LPS / SSDLC)</h2>
-      <p class="muted">Clique em uma etapa. Conteúdo unifica a Atividade 1 (ciclo de vida) com o SSDLC do projeto do módulo (subetapas, atividades, ferramentas, artefatos e referências).</p>
+      <p class="muted">Clique em uma etapa. Conteúdo unifica a Atividade 1 (ciclo de vida) com o SSDLC do projeto do
+        módulo (subetapas, atividades, ferramentas, artefatos e referências).</p>
 
       <div class="flow" id="flow">
         <div class="pill rough s1 active" data-stage="1"><span class="n">01</span><span class="t">Análise</span></div>
@@ -197,17 +531,192 @@
 
       <!-- Stage 1 -->
       <div class="stage-panel on" id="stage-1">
-        <h3>1. Análise / Planejamento e Requisitos</h3>
-        <p class="muted">Origem: Atividade 1 (Planejamento) + requisitos de segurança SSDLC. Evita Injection já nos requisitos (Atividade 2).</p>
+        <h3>1. Análise / Planejamento e Levantamento de Requisitos</h3>
+        <p class="muted">Objetivo: Definir o escopo do sistema, compreender as necessidades do negócio e incorporar
+          requisitos de segurança desde o início do desenvolvimento.</p>
         <div class="grid">
-          <div class="sticky" style="background:var(--blue);--rot:-1deg"><h4>1.1 Solicitação & domínio</h4><ul><li>formalizar problema</li><li>requisitos funcionais</li><li>escopo / riscos de mal-entendido</li></ul></div>
-          <div class="sticky" style="background:#d0ebff;--rot:1deg"><h4>1.2 Requisitos de segurança</h4><ul><li>ASVS / abuse cases</li><li>“nunca confiar em input”</li><li>privilégio mínimo</li></ul></div>
-          <div class="sticky" style="background:var(--blue);--rot:-.4deg"><h4>1.3 Threat modeling</h4><ul><li>STRIDE</li><li>mapear CWE</li><li>Injection no modelo</li></ul></div>
-          <div class="sticky" style="background:var(--green);--rot:.8deg"><h4>1.4 LGPD / dados</h4><ul><li>ROPA / PII</li><li>bases legais</li><li>AIPD se alto risco</li></ul></div>
-          <div class="sticky" style="background:var(--pink);--rot:-1deg"><h4>1.5 Superfície & CVE</h4><ul><li>OWASP Top 10</li><li>deps com CVE</li><li>attack surface</li></ul></div>
-          <div class="sticky" style="background:var(--violet);--rot:.5deg"><h4>1.6 Plano & RACI</h4><ul><li>SAMM / SSDF</li><li>gates de segurança</li><li>cronograma</li></ul></div>
+          <div class="sticky" style="background:var(--blue);--rot:-1deg">
+            <h4>1.1 Levantamento da demanda</h4>
+            <ul>
+              <li>Identificação do problema</li>
+              <li>Requisitos funcionais</li>
+              <li>Requisitos não funcionais</li>
+              <li>Escopo do projeto</li>
+              <li>Critérios de aceite</li>
+              <li>Objetivos do sistema</li>
+            </ul>
+          </div>
+          <div class="sticky" style="background:var(--green);--rot:.4deg">
+            <h4>1.2 Requisitos de Segurança</h4>
+            <ul>
+              <li>OWASP ASVS</li>
+              <li>Security User Stories</li>
+              <li>Abuse Cases</li>
+              <li>Menor privilégio</li>
+              <li>Nunca confiar no input</li>
+            </ul>
+          </div>
+
+          <div class="sticky" style="background:var(--violet);--rot:-.5deg">
+            <h4>1.3 Modelagem de Ameaças</h4>
+            <ul>
+              <li>Diagrama de Fluxo de Dados (DFD)</li>
+              <li>Modelo STRIDE</li>
+              <li>Fronteiras de confiança</li>
+              <li>Mapeamento CWE/CAPEC</li>
+              <li>Matriz de riscos</li>
+            </ul>
+          </div>
+          <div class="sticky" style="background:#d0ebff;--rot:1deg">
+            <h4>1.4 Requisitos de segurança</h4>
+            <ul>
+              <li>ASVS / abuse cases</li>
+              <li>Nunca confiar em entradas do usuário</li>
+              <li>Validação de entrada</li>
+              <li>Princípio do menor privilégio</li>
+              <li>Criptografia obrigatória</li>
+              <li>Autenticação</li>
+              <li>Autorização</li>
+              <li>Auditoria e logs</li>
+            </ul>
+          </div>
+          <div class="sticky" style="background:var(--blue);--rot:-.4deg">
+            <h4>1.5 Modelagem de Ameaças (Threat Modeling)</h4>
+            <ul>
+              <li>Ameaças STRIDE</li>
+              <li>Classificação de riscos</li>
+              <li>Relacionar ameaças com: CWE, OWASP</li>
+              <li>SQL Injection, XSS, Broken Authentication</li>
+            </ul>
+          </div>
+          <div class="sticky" style="background:var(--green);--rot:.8deg">
+            <h4>1.6 LGPD / Privacidade e Proteção de Dados</h4>
+            <ul>
+              <li>ROPA / PII</li>
+              <li>Bases legais da LGPD</li>
+              <li>Classificar dados</li>
+              <li>Controle de acesso</li>
+              <li>Anonimização</li>
+            </ul>
+          </div>
+
+          <div class="sticky" style="background:var(--pink);--rot:.5deg">
+            <h4>1.7 Análise da Superfície de Ataque e Dependências</h4>
+            <ul>
+              <li>Inventário da superfície de ataque</li>
+              <li>Banco de dados</li>
+              <li>APIs, formulários e serviços externos</li>
+              <li>Componentes de terceiros</li>
+              <li>Dependências vulneráveis (CVE)</li>
+              <li>OWASP Top 10</li>
+            </ul>
+          </div>
+
+          <div class="sticky" style="background:var(--violet);--rot:-.6deg">
+            <h4>1.8 Planejamento Seguro (SSDLC)</h4>
+            <ul>
+              <li>Pipeline DevSecOps</li>
+              <li>Papéis e responsabilidades (RACI)</li>
+              <li>Security Gates</li>
+              <li>Checklists por fase</li>
+              <li>OWASP SAMM · NIST SSDF · Microsoft SDL</li>
+            </ul>
+          </div>
         </div>
-        <div class="note"><strong>Ferramentas:</strong> Threat Dragon · ASVS checklist · NVD · <strong>Artefatos:</strong> SRS-Sec · DFD · Threat Model</div>
+        <div class="note">
+          <strong>Ferramentas:</strong> Threat Dragon · ASVS Checklist · NVD ·
+          <strong>Artefatos:</strong> SRS-Sec · DFD · Threat Model
+
+          <hr>
+
+          <strong>Referências:</strong>
+          <ul>
+            <li>
+              <strong>1.2 Requisitos de Segurança:</strong>
+              <a href="https://owasp.org/www-project-application-security-verification-standard/" target="_blank">
+                OWASP ASVS (Application Security Verification Standard)
+              </a>
+            </li>
+
+            <li>
+              <strong>1.2 Abuse Cases:</strong>
+              <a href="https://owasp.org/www-community/Abuse_Case" target="_blank">
+                OWASP Abuse Cases
+              </a>
+            </li>
+
+            <li>
+              <strong>1.5 Threat Modeling:</strong>
+              <a href="https://owasp.org/www-community/Threat_Modeling_Process" target="_blank">
+                OWASP Threat Modeling Process
+              </a>
+            </li>
+
+            <li>
+              <strong>1.5 STRIDE:</strong>
+              <a href="https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats"
+                target="_blank">
+                Microsoft STRIDE
+              </a>
+            </li>
+
+            <li>
+              <strong>1.5 CWE:</strong>
+              <a href="https://cwe.mitre.org/" target="_blank">
+                MITRE Common Weakness Enumeration (CWE)
+              </a>
+            </li>
+
+            <li>
+              <strong>1.6 LGPD:</strong>
+              <a href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2018/lei/l13709.htm" target="_blank">
+                Lei Geral de Proteção de Dados (LGPD)
+              </a>
+            </li>
+
+            <li>
+              <strong>1.6 ROPA e AIPD:</strong>
+              <a href="https://www.gov.br/anpd/" target="_blank">
+                Autoridade Nacional de Proteção de Dados (ANPD)
+              </a>
+            </li>
+
+            <li>
+              <strong>1.7 Vulnerabilidades (CVE):</strong>
+              <a href="https://nvd.nist.gov/" target="_blank">
+                National Vulnerability Database (NVD)
+              </a>
+            </li>
+
+            <li>
+              <strong>1.7 OWASP Top 10:</strong>
+              <a href="https://owasp.org/www-project-top-ten/" target="_blank">
+                OWASP Top 10
+              </a>
+            </li>
+
+            <li>
+              <strong>1.8 NIST SSDF:</strong>
+              <a href="https://csrc.nist.gov/projects/ssdf" target="_blank">
+                NIST Secure Software Development Framework (SSDF)
+              </a>
+            </li>
+
+            <li>
+              <strong>1.8 OWASP SAMM:</strong>
+              <a href="https://owaspsamm.org/" target="_blank">
+                OWASP Software Assurance Maturity Model (SAMM)
+              </a>
+            </li>
+
+            <li>
+              <strong>1.8 Microsoft SDL:</strong>
+              <a href="https://www.microsoft.com/en-us/securityengineering/sdl" target="_blank">
+                Microsoft Security Development Lifecycle (SDL)
+              </a>
+            </li>
+          </ul>
+        </div>
       </div>
 
       <!-- Stage 2 -->
@@ -215,14 +724,57 @@
         <h3>2. Design e Prototipação Segura</h3>
         <p class="muted">Atividade 1 (arquitetura, UI, APIs) + escolhas cripto e auth do SSDLC.</p>
         <div class="grid">
-          <div class="sticky" style="background:var(--green);--rot:1deg"><h4>2.1 Arquitetura</h4><ul><li>C4 + zonas de confiança</li><li>defesa em profundidade</li><li>ADRs de segurança</li></ul></div>
-          <div class="sticky" style="background:#c3fae8;--rot:-1deg"><h4>2.2 Modelo de dados</h4><ul><li>classificação PII</li><li>hash de senha</li><li>retenção/expurgo</li></ul></div>
-          <div class="sticky" style="background:var(--yellow);--rot:.5deg"><h4>2.3 Criptografia ★</h4><ul><li>TLS 1.3</li><li>AES-256-GCM</li><li>Argon2id / bcrypt</li></ul></div>
-          <div class="sticky" style="background:var(--green);--rot:-.6deg"><h4>2.4 AuthN/AuthZ</h4><ul><li>política de senha</li><li>anti-IDOR</li><li>sessão segura</li></ul></div>
-          <div class="sticky" style="background:#d3f9d8;--rot:1deg"><h4>2.5 Contratos de API</h4><ul><li>OpenAPI estrito</li><li>validação whitelist</li><li>erros sem vazamento</li></ul></div>
-          <div class="sticky" style="background:var(--orange);--rot:-.4deg"><h4>2.6 Logging</h4><ul><li>sem segredos/PII</li><li>eventos de auth</li><li>playbook IR</li></ul></div>
+          <div class="sticky" style="background:var(--green);--rot:1deg">
+            <h4>2.1 Arquitetura</h4>
+            <ul>
+              <li>C4 + zonas de confiança</li>
+              <li>defesa em profundidade</li>
+              <li>ADRs de segurança</li>
+            </ul>
+          </div>
+          <div class="sticky" style="background:#c3fae8;--rot:-1deg">
+            <h4>2.2 Modelo de dados</h4>
+            <ul>
+              <li>classificação PII</li>
+              <li>hash de senha</li>
+              <li>retenção/expurgo</li>
+            </ul>
+          </div>
+          <div class="sticky" style="background:var(--yellow);--rot:.5deg">
+            <h4>2.3 Criptografia ★</h4>
+            <ul>
+              <li>TLS 1.3</li>
+              <li>AES-256-GCM</li>
+              <li>Argon2id / bcrypt</li>
+            </ul>
+          </div>
+          <div class="sticky" style="background:var(--green);--rot:-.6deg">
+            <h4>2.4 AuthN/AuthZ</h4>
+            <ul>
+              <li>política de senha</li>
+              <li>anti-IDOR</li>
+              <li>sessão segura</li>
+            </ul>
+          </div>
+          <div class="sticky" style="background:#d3f9d8;--rot:1deg">
+            <h4>2.5 Contratos de API</h4>
+            <ul>
+              <li>OpenAPI estrito</li>
+              <li>validação whitelist</li>
+              <li>erros sem vazamento</li>
+            </ul>
+          </div>
+          <div class="sticky" style="background:var(--orange);--rot:-.4deg">
+            <h4>2.6 Logging</h4>
+            <ul>
+              <li>sem segredos/PII</li>
+              <li>eventos de auth</li>
+              <li>playbook IR</li>
+            </ul>
+          </div>
         </div>
-        <div class="note"><strong>Variação (slide):</strong> Rede AES-256 / AES+RSA / 3DES✗ · Senha Argon2id / bcrypt / SHA-256✗</div>
+        <div class="note"><strong>Variação (slide):</strong> Rede AES-256 / AES+RSA / 3DES✗ · Senha Argon2id / bcrypt /
+          SHA-256✗</div>
       </div>
 
       <!-- Stage 3 -->
@@ -230,12 +782,54 @@
         <h3>3. Desenvolvimento (Codificação Segura)</h3>
         <p class="muted">Atividade 1 (implementação) + Atividade 2 (anti-Injection) + Keyring (credenciais).</p>
         <div class="grid">
-          <div class="sticky" style="background:var(--violet);--rot:-1deg"><h4>3.1 Ambiente & secrets</h4><ul><li>Keyring / Vault</li><li>.env no .gitignore</li><li>sem hardcode</li></ul></div>
-          <div class="sticky" style="background:#e5dbff;--rot:1deg"><h4>3.2 Anti-Injection</h4><ul><li>prepared statements</li><li>ORM / query builder</li><li>SonarLint / SAST</li></ul></div>
-          <div class="sticky" style="background:var(--violet);--rot:-.4deg"><h4>3.3 Auth segura</h4><ul><li>senha forte</li><li>rate limit</li><li>checagem AuthZ</li></ul></div>
-          <div class="sticky" style="background:var(--green);--rot:.7deg"><h4>3.4 Dados / LGPD</h4><ul><li>minimização</li><li>mascaramento</li><li>HTTPS</li></ul></div>
-          <div class="sticky" style="background:var(--pink);--rot:-1deg"><h4>3.5 Deps / CVE</h4><ul><li>SCA</li><li>SBOM</li><li>patch SLA</li></ul></div>
-          <div class="sticky" style="background:#d0bfff;--rot:.4deg"><h4>3.6 Review & erros</h4><ul><li>PR checklist</li><li>erros genéricos</li><li>logs técnicos</li></ul></div>
+          <div class="sticky" style="background:var(--violet);--rot:-1deg">
+            <h4>3.1 Ambiente & secrets</h4>
+            <ul>
+              <li>Keyring / Vault</li>
+              <li>.env no .gitignore</li>
+              <li>sem hardcode</li>
+            </ul>
+          </div>
+          <div class="sticky" style="background:#e5dbff;--rot:1deg">
+            <h4>3.2 Anti-Injection</h4>
+            <ul>
+              <li>prepared statements</li>
+              <li>ORM / query builder</li>
+              <li>SonarLint / SAST</li>
+            </ul>
+          </div>
+          <div class="sticky" style="background:var(--violet);--rot:-.4deg">
+            <h4>3.3 Auth segura</h4>
+            <ul>
+              <li>senha forte</li>
+              <li>rate limit</li>
+              <li>checagem AuthZ</li>
+            </ul>
+          </div>
+          <div class="sticky" style="background:var(--green);--rot:.7deg">
+            <h4>3.4 Dados / LGPD</h4>
+            <ul>
+              <li>minimização</li>
+              <li>mascaramento</li>
+              <li>HTTPS</li>
+            </ul>
+          </div>
+          <div class="sticky" style="background:var(--pink);--rot:-1deg">
+            <h4>3.5 Deps / CVE</h4>
+            <ul>
+              <li>SCA</li>
+              <li>SBOM</li>
+              <li>patch SLA</li>
+            </ul>
+          </div>
+          <div class="sticky" style="background:#d0bfff;--rot:.4deg">
+            <h4>3.6 Review & erros</h4>
+            <ul>
+              <li>PR checklist</li>
+              <li>erros genéricos</li>
+              <li>logs técnicos</li>
+            </ul>
+          </div>
         </div>
       </div>
 
@@ -244,12 +838,49 @@
         <h3>4. Teste</h3>
         <p class="muted">Atividade 1 (testes) + Atividade 9 (tipos de teste de segurança dos casos).</p>
         <div class="grid">
-          <div class="sticky" style="background:var(--orange);--rot:1deg"><h4>4.1 Plano WSTG/ASVS</h4><ul><li>casos negativos</li><li>dados sintéticos</li></ul></div>
-          <div class="sticky" style="background:#ffe8cc;--rot:-1deg"><h4>4.2 SAST</h4><ul><li>CodeQL / Sonar</li><li>CWE tagging</li></ul></div>
-          <div class="sticky" style="background:var(--orange);--rot:.5deg"><h4>4.3 DAST</h4><ul><li>ZAP / Burp</li><li>IDOR / Injection</li></ul></div>
-          <div class="sticky" style="background:#ffd8a8;--rot:-.7deg"><h4>4.4 Auth & sessão</h4><ul><li>senha fraca</li><li>brute force</li><li>logout/cache</li></ul></div>
-          <div class="sticky" style="background:var(--green);--rot:1deg"><h4>4.5 Privacidade</h4><ul><li>PII em erro/log?</li><li>LGPD Art.18</li></ul></div>
-          <div class="sticky" style="background:var(--pink);--rot:-.3deg"><h4>4.6 Pentest / aceite</h4><ul><li>CVSS</li><li>sign-off</li></ul></div>
+          <div class="sticky" style="background:var(--orange);--rot:1deg">
+            <h4>4.1 Plano WSTG/ASVS</h4>
+            <ul>
+              <li>casos negativos</li>
+              <li>dados sintéticos</li>
+            </ul>
+          </div>
+          <div class="sticky" style="background:#ffe8cc;--rot:-1deg">
+            <h4>4.2 SAST</h4>
+            <ul>
+              <li>CodeQL / Sonar</li>
+              <li>CWE tagging</li>
+            </ul>
+          </div>
+          <div class="sticky" style="background:var(--orange);--rot:.5deg">
+            <h4>4.3 DAST</h4>
+            <ul>
+              <li>ZAP / Burp</li>
+              <li>IDOR / Injection</li>
+            </ul>
+          </div>
+          <div class="sticky" style="background:#ffd8a8;--rot:-.7deg">
+            <h4>4.4 Auth & sessão</h4>
+            <ul>
+              <li>senha fraca</li>
+              <li>brute force</li>
+              <li>logout/cache</li>
+            </ul>
+          </div>
+          <div class="sticky" style="background:var(--green);--rot:1deg">
+            <h4>4.5 Privacidade</h4>
+            <ul>
+              <li>PII em erro/log?</li>
+              <li>LGPD Art.18</li>
+            </ul>
+          </div>
+          <div class="sticky" style="background:var(--pink);--rot:-.3deg">
+            <h4>4.6 Pentest / aceite</h4>
+            <ul>
+              <li>CVSS</li>
+              <li>sign-off</li>
+            </ul>
+          </div>
         </div>
       </div>
 
@@ -258,12 +889,48 @@
         <h3>5. Monitoramento / Manutenção</h3>
         <p class="muted">Atividade 1 (Manutenção: bugs, evolução, patches) + monitoramento SSDLC.</p>
         <div class="grid">
-          <div class="sticky" style="background:var(--pink);--rot:1deg"><h4>5.1 Runtime / SIEM</h4><ul><li>falhas de login</li><li>anomalias</li></ul></div>
-          <div class="sticky" style="background:#ffc9c9;--rot:-1deg"><h4>5.2 CVEs & patches</h4><ul><li>NVD / KEV</li><li>atualizações de segurança</li></ul></div>
-          <div class="sticky" style="background:var(--orange);--rot:.5deg"><h4>5.3 Change control</h4><ul><li>versionamento</li><li>canary / rollback</li></ul></div>
-          <div class="sticky" style="background:var(--pink);--rot:-.6deg"><h4>5.4 Incidentes</h4><ul><li>contain / eradicate</li><li>post-mortem</li></ul></div>
-          <div class="sticky" style="background:var(--green);--rot:1deg"><h4>5.5 LGPD Art.48</h4><ul><li>ANPD / titulares</li><li>dossiê</li></ul></div>
-          <div class="sticky" style="background:var(--violet);--rot:-.3deg"><h4>5.6 Melhoria LPS</h4><ul><li>KPIs / MTTR</li><li>SAMM</li></ul></div>
+          <div class="sticky" style="background:var(--pink);--rot:1deg">
+            <h4>5.1 Runtime / SIEM</h4>
+            <ul>
+              <li>falhas de login</li>
+              <li>anomalias</li>
+            </ul>
+          </div>
+          <div class="sticky" style="background:#ffc9c9;--rot:-1deg">
+            <h4>5.2 CVEs & patches</h4>
+            <ul>
+              <li>NVD / KEV</li>
+              <li>atualizações de segurança</li>
+            </ul>
+          </div>
+          <div class="sticky" style="background:var(--orange);--rot:.5deg">
+            <h4>5.3 Change control</h4>
+            <ul>
+              <li>versionamento</li>
+              <li>canary / rollback</li>
+            </ul>
+          </div>
+          <div class="sticky" style="background:var(--pink);--rot:-.6deg">
+            <h4>5.4 Incidentes</h4>
+            <ul>
+              <li>contain / eradicate</li>
+              <li>post-mortem</li>
+            </ul>
+          </div>
+          <div class="sticky" style="background:var(--green);--rot:1deg">
+            <h4>5.5 LGPD Art.48</h4>
+            <ul>
+              <li>ANPD / titulares</li>
+              <li>dossiê</li>
+            </ul>
+          </div>
+          <div class="sticky" style="background:var(--violet);--rot:-.3deg">
+            <h4>5.6 Melhoria LPS</h4>
+            <ul>
+              <li>KPIs / MTTR</li>
+              <li>SAMM</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -271,7 +938,8 @@
     <!-- ===================== LABS ===================== -->
     <section class="section rough" id="labs">
       <h2>🧪 Labs interativos — práticas de desenvolvimento seguro</h2>
-      <p class="muted">Simulações <strong>client-side</strong> (dados fictícios em memória). Demonstram controles das Atividades 2 e 9. Nenhuma credencial real é enviada a servidor.</p>
+      <p class="muted">Simulações <strong>client-side</strong> (dados fictícios em memória). Demonstram controles das
+        Atividades 2 e 9. Nenhuma credencial real é enviada a servidor.</p>
 
       <div class="tabs" role="tablist">
         <button type="button" class="on" data-lab="inj">Anti-Injection</button>
@@ -300,24 +968,28 @@
             <div class="out" id="outOk" aria-live="polite"></div>
           </div>
         </div>
-        <div class="note">Mitigações da Atividade 2: prepared statements · ORM · não concatenar input · SonarLint/SAST na IDE.</div>
+        <div class="note">Mitigações da Atividade 2: prepared statements · ORM · não concatenar input · SonarLint/SAST
+          na IDE.</div>
       </div>
 
       <!-- LAB IDOR -->
       <div class="lab-panel" id="lab-idor">
         <h3>Atividade 9 · Caso 1 — Broken Access Control / IDOR (A01 · CWE-639)</h3>
-        <p>Você está autenticado como <strong>aluno id=1 (Ana)</strong>. Tente abrir o boletim de outro aluno alterando o ID.</p>
+        <p>Você está autenticado como <strong>aluno id=1 (Ana)</strong>. Tente abrir o boletim de outro aluno alterando
+          o ID.</p>
         <div class="lab">
           <div class="box rough">
             <label for="studentId">URL simulada: /boletim?id=</label>
             <input id="studentId" type="number" min="1" max="5" value="2" />
-            <button class="action secondary" type="button" id="btnInsecureIdor">Acesso inseguro (só confia no ID)</button>
+            <button class="action secondary" type="button" id="btnInsecureIdor">Acesso inseguro (só confia no
+              ID)</button>
             <button class="action" type="button" id="btnSecureIdor">Acesso seguro (valida sessão)</button>
             <div class="out" id="outIdor" aria-live="polite"></div>
           </div>
           <div class="box rough">
             <h4>Resultado esperado (sistema seguro)</h4>
-            <p>HTTP <strong>403</strong> (ou 404) se o recurso não pertencer ao usuário da sessão — nunca exibir dados de terceiros.</p>
+            <p>HTTP <strong>403</strong> (ou 404) se o recurso não pertencer ao usuário da sessão — nunca exibir dados
+              de terceiros.</p>
             <p class="muted">Testes: pentest · SAST de authz · black-box manipulando URL.</p>
           </div>
         </div>
@@ -395,17 +1067,34 @@
     <!-- ===================== CREDENCIAIS ===================== -->
     <section class="section rough" id="credenciais">
       <h2>🔐 Gerenciar Credenciais — Keyring (Atividades 3–6)</h2>
-      <p>Proteção das credenciais de acesso ao banco com cofre do sistema operacional (biblioteca <strong>Keyring</strong> em Python), evitando senha no código, em <span class="mono">.env</span> commitado ou em logs.</p>
+      <p>Proteção das credenciais de acesso ao banco com cofre do sistema operacional (biblioteca
+        <strong>Keyring</strong> em Python), evitando senha no código, em <span class="mono">.env</span> commitado ou em
+        logs.
+      </p>
 
       <div class="lab">
         <div class="box rough">
           <h3>Backends nativos</h3>
           <table>
-            <thead><tr><th>SO</th><th>Backend</th></tr></thead>
+            <thead>
+              <tr>
+                <th>SO</th>
+                <th>Backend</th>
+              </tr>
+            </thead>
             <tbody>
-              <tr><td>macOS</td><td>Keychain</td></tr>
-              <tr><td>Windows</td><td>Credential Manager</td></tr>
-              <tr><td>Linux</td><td>Secret Service (GNOME Keyring / KWallet)</td></tr>
+              <tr>
+                <td>macOS</td>
+                <td>Keychain</td>
+              </tr>
+              <tr>
+                <td>Windows</td>
+                <td>Credential Manager</td>
+              </tr>
+              <tr>
+                <td>Linux</td>
+                <td>Secret Service (GNOME Keyring / KWallet)</td>
+              </tr>
             </tbody>
           </table>
           <h3>Fluxo</h3>
@@ -417,7 +1106,9 @@
         </div>
         <div class="box rough">
           <h3>Demo educativa (não é Keyring real)</h3>
-          <p class="muted">No browser não há Keychain. Simulamos um “cofre” em memória da sessão — o segredo <strong>não</strong> aparece no código-fonte da página como constante de produção.</p>
+          <p class="muted">No browser não há Keychain. Simulamos um “cofre” em memória da sessão — o segredo
+            <strong>não</strong> aparece no código-fonte da página como constante de produção.
+          </p>
           <label for="vaultUser">Usuário DB</label>
           <input id="vaultUser" value="app_user" autocomplete="off" />
           <label for="vaultSecret">Senha DB</label>
@@ -426,7 +1117,8 @@
           <button class="action secondary" type="button" id="btnVaultUse">Usar na “conexão”</button>
           <button class="action danger" type="button" id="btnVaultClear">Limpar cofre</button>
           <div class="out" id="outVault" aria-live="polite"></div>
-          <div class="note"><strong>Produção (containers):</strong> preferir Vault / AWS Secrets Manager / Azure Key Vault / secrets do orquestrador.</div>
+          <div class="note"><strong>Produção (containers):</strong> preferir Vault / AWS Secrets Manager / Azure Key
+            Vault / secrets do orquestrador.</div>
         </div>
       </div>
 
@@ -452,7 +1144,13 @@ def conectar():
       <h2>📋 Atividade 9 — Mapa dos estudos de caso</h2>
       <table>
         <thead>
-          <tr><th>Caso</th><th>Problema</th><th>OWASP</th><th>CWE</th><th>Controle neste projeto</th></tr>
+          <tr>
+            <th>Caso</th>
+            <th>Problema</th>
+            <th>OWASP</th>
+            <th>CWE</th>
+            <th>Controle neste projeto</th>
+          </tr>
         </thead>
         <tbody>
           <tr>
@@ -749,4 +1447,5 @@ def conectar():
     })();
   </script>
 </body>
+
 </html>

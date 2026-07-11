@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none';" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Projeto Final LPS-SSDLC — Equipe Gabriela, Pedro, Vitor, Raphael</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #1e1e1e; --muted: #5a5a5a; --paper: #f7f5ef; --grid: #e4e1d6;
+      --stroke: #1e1e1e; --yellow: #ffec99; --blue: #a5d8ff; --green: #b2f2bb;
+      --orange: #ffd8a8; --pink: #ffc9c9; --violet: #d0bfff; --cyan: #99e9f2; --gray: #e9ecef;
+      --ok: #2f9e44; --bad: #c92a2a;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink);
+      font-family: "Patrick Hand", "Comic Sans MS", cursive;
+      background: var(--paper);
+      background-image: radial-gradient(var(--grid) 1.15px, transparent 1.15px);
+      background-size: 22px 22px;
+      line-height: 1.4;
+    }
+    .rough {
+      border: 2.5px solid var(--stroke);
+      border-radius: 16px 18px 14px 20px / 18px 14px 20px 16px;
+      background: #fff;
+      box-shadow: 3px 3px 0 rgba(0,0,0,.06);
+      position: relative;
+    }
+    .rough::after {
+      content: ""; position: absolute; inset: 3px;
+      border: 1.4px solid rgba(0,0,0,.08); border-radius: inherit; pointer-events: none;
+    }
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; flex-wrap: wrap; gap: .45rem; align-items: center;
+      padding: .65rem 1rem; background: rgba(247,245,239,.94);
+      border-bottom: 2px solid #d9d3c4; backdrop-filter: blur(6px);
+    }
+    .nav strong { font-family: Caveat, cursive; font-size: 1.55rem; margin-right: .4rem; }
+    .nav a, .nav button {
+      font: inherit; font-size: 1.05rem; text-decoration: none; color: var(--ink);
+      background: #fff; border: 2px solid var(--stroke); border-radius: 999px;
+      padding: .2rem .7rem; cursor: pointer;
+    }
+    .nav a:hover, .nav button:hover { background: var(--yellow); }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 1.2rem 1rem 3rem; }
+    .hero {
+      background: var(--yellow); padding: 1.2rem 1.4rem; margin-bottom: 1.2rem;
+      transform: rotate(-.5deg);
+    }
+    .hero h1 { margin: 0; font-family: Caveat, cursive; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.05; }
+    .hero p { margin: .4rem 0 0; font-size: 1.2rem; color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .8rem; }
+    .chip {
+      border: 2px solid var(--stroke); border-radius: 999px; padding: .15rem .65rem;
+      font-size: 1rem; background: #fff; transform: rotate(var(--r, 0deg));
+    }
+    .section { margin: 1.6rem 0; padding: 1rem 1.1rem 1.2rem; }
+    .section h2 {
+      margin: 0 0 .7rem; font-family: Caveat, cursive; font-size: 2rem;
+      border-bottom: 2.5px dashed #cfc8b8; padding-bottom: .35rem;
+    }
+    .section h3 { font-family: Caveat, cursive; font-size: 1.55rem; margin: 1rem 0 .45rem; }
+    .muted { color: var(--muted); }
+    .flow {
+      display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; justify-content: center;
+      margin: 1rem 0 1.2rem;
+    }
+    .pill {
+      min-width: 118px; text-align: center; padding: .7rem .75rem; cursor: pointer;
+      user-select: none; transition: transform .15s ease;
+    }
+    .pill:hover, .pill.active { transform: translateY(-3px) rotate(var(--t, 0deg)); box-shadow: 5px 6px 0 rgba(0,0,0,.08); }
+    .pill .n { display: block; font-size: .9rem; color: var(--muted); }
+    .pill .t { display: block; font-family: Caveat, cursive; font-size: 1.45rem; font-weight: 700; }
+    .arr { font-size: 1.4rem; }
+    .s1{background:var(--blue);--t:-1deg;transform:rotate(-1deg)}
+    .s2{background:var(--green);--t:1deg;transform:rotate(1deg)}
+    .s3{background:var(--violet);--t:-.8deg;transform:rotate(-.8deg)}
+    .s4{background:var(--orange);--t:1.2deg;transform:rotate(1.2deg)}
+    .s5{background:var(--cyan);--t:-.5deg;transform:rotate(-.5deg)}
+    .s6{background:var(--pink);--t:1deg;transform:rotate(1deg)}
+    .s7{background:var(--gray);--t:-.9deg;transform:rotate(-.9deg)}
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .75rem; }
+    .sticky {
+      padding: .7rem .75rem; border: 2px solid var(--stroke);
+      border-radius: 4px 16px 8px 12px / 12px 6px 14px 8px;
+      box-shadow: 3px 4px 0 rgba(0,0,0,.06); transform: rotate(var(--rot,0deg));
+      min-height: 140px;
+    }
+    .sticky h4 { margin: 0 0 .35rem; font-family: Caveat, cursive; font-size: 1.3rem; border-bottom: 2px solid rgba(0,0,0,.1); }
+    .sticky ul { margin: 0; padding-left: 1.05rem; font-size: 1.02rem; }
+    .stage-panel { display: none; margin-top: .8rem; }
+    .stage-panel.on { display: block; animation: pop .22s ease; }
+    @keyframes pop { from { opacity: 0; transform: translateY(6px);} to { opacity:1; transform:none;} }
+    .lab {
+      display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; margin-top: .6rem;
+    }
+    @media (max-width: 820px) {
+      .lab { grid-template-columns: 1fr; }
+      .arr { display: none; }
+    }
+    .box { padding: .85rem; background: #fffef8; }
+    .box.bad { background: #fff5f5; }
+    .box.ok { background: #ebfbee; }
+    label { display: block; margin: .45rem 0 .15rem; font-size: 1.05rem; }
+    input, select, textarea, button.action {
+      font: inherit; font-size: 1.05rem; width: 100%;
+      border: 2px solid var(--stroke); border-radius: 10px; padding: .45rem .6rem; background: #fff;
+    }
+    button.action { cursor: pointer; background: var(--yellow); margin-top: .55rem; width: auto; padding: .4rem .9rem; }
+    button.action.secondary { background: #fff; }
+    button.action.danger { background: var(--pink); }
+    .out {
+      margin-top: .6rem; padding: .55rem .7rem; border: 2px dashed #bbb;
+      border-radius: 10px; min-height: 2.4rem; white-space: pre-wrap; word-break: break-word;
+      font-size: 1.02rem; background: #fafafa;
+    }
+    .badge {
+      display: inline-block; border: 2px solid var(--stroke); border-radius: 999px;
+      padding: .05rem .55rem; font-size: .95rem; margin-right: .25rem;
+    }
+    .badge.ok { background: #b2f2bb; }
+    .badge.bad { background: #ffc9c9; }
+    .badge.info { background: #a5d8ff; }
+    table { width: 100%; border-collapse: collapse; font-size: 1.02rem; margin: .5rem 0; }
+    th, td { border: 2px solid #d0cbc0; padding: .4rem .5rem; text-align: left; vertical-align: top; }
+    th { background: #f0ebe0; }
+    .note {
+      display: inline-block; margin-top: .7rem; padding: .55rem .8rem;
+      background: var(--yellow); border: 2px solid var(--stroke);
+      border-radius: 12px 16px 10px 18px / 16px 10px 18px 12px; font-size: 1.1rem;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: .35rem; margin: .6rem 0; }
+    .tabs button {
+      font: inherit; border: 2px solid var(--stroke); background: #fff; border-radius: 999px;
+      padding: .25rem .7rem; cursor: pointer;
+    }
+    .tabs button.on { background: var(--violet); }
+    .lab-panel { display: none; }
+    .lab-panel.on { display: block; }
+    code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .92em; }
+    footer { text-align: center; color: var(--muted); padding: 1.5rem; font-size: 1.05rem; }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0; }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Navegação principal">
+    <strong>✏️ Projeto Final LPS-SSDLC</strong>
+    <a href="#lps">Linha de Processo</a>
+    <a href="#labs">Labs Seguros</a>
+    <a href="#credenciais">Credenciais</a>
+    <a href="#casos">Estudos de Caso</a>
+    <a href="#refs">Referências</a>
+    <button type="button" id="btnPrint">Imprimir / PDF</button>
+  </nav>
+
+  <main class="wrap">
+    <header class="hero rough">
+      <h1>Linha de Processo de Software Seguro</h1>
+      <p>Projeto final unificado · SSDLC + práticas das Atividades 1, 2, 3–6 (Keyring) e 9</p>
+      <p><strong>Equipe:</strong> Gabriela Lustosa Soares · Pedro Henrique Lopes · Vitor Henrique Pachinski · Raphael Anderson Schelian</p>
+      <p class="muted">PUC · Sicredi Planalto das Águas · Desenvolvimento Seguro · 2026</p>
+      <div class="chips">
+        <span class="chip" style="--r:-1deg;background:var(--blue)">OWASP</span>
+        <span class="chip" style="--r:1deg;background:var(--orange)">CWE</span>
+        <span class="chip" style="--r:-.5deg;background:var(--pink)">CVE</span>
+        <span class="chip" style="--r:1deg;background:var(--green)">LGPD</span>
+        <span class="chip" style="--r:-.8deg;background:var(--violet)">NIST / ISO / SEI CERT</span>
+        <span class="chip" style="--r:.6deg;background:var(--yellow)">Keyring</span>
+      </div>
+    </header>
+
+    <!-- ===================== LPS ===================== -->
+    <section class="section rough" id="lps">
+      <h2>🗺️ Linha de Processo (LPS / SSDLC)</h2>
+      <p class="muted">Clique em uma etapa. Conteúdo unifica a Atividade 1 (ciclo de vida) com o SSDLC do projeto do módulo (subetapas, atividades, ferramentas, artefatos e referências).</p>
+
+      <div class="flow" id="flow">
+        <div class="pill rough s1 active" data-stage="1"><span class="n">01</span><span class="t">Análise</span></div>
+        <span class="arr">➜</span>
+        <div class="pill rough s2" data-stage="2"><span class="n">02</span><span class="t">Design</span></div>
+        <span class="arr">➜</span>
+        <div class="pill rough s3" data-stage="3"><span class="n">03</span><span class="t">Desenv.</span></div>
+        <span class="arr">➜</span>
+        <div class="pill rough s4" data-stage="4"><span class="n">04</span><span class="t">Teste</span></div>
+        <span class="arr">➜</span>
+        <div class="pill rough s6" data-stage="5"><span class="n">05</span><span class="t">Monitoramento</span></div>
+      </div>
+
+      <!-- Stage 1 -->
+      <div class="stage-panel on" id="stage-1">
+        <h3>1. Análise / Planejamento e Requisitos</h3>
+        <p class="muted">Origem: Atividade 1 (Planejamento) + requisitos de segurança SSDLC. Evita Injection já nos requisitos (Atividade 2).</p>
+        <div class="grid">
+          <div class="sticky" style="background:var(--blue);--rot:-1deg"><h4>1.1 Solicitação & domínio</h4><ul><li>formalizar problema</li><li>requisitos funcionais</li><li>escopo / riscos de mal-entendido</li></ul></div>
+          <div class="sticky" style="background:#d0ebff;--rot:1deg"><h4>1.2 Requisitos de segurança</h4><ul><li>ASVS / abuse cases</li><li>“nunca confiar em input”</li><li>privilégio mínimo</li></ul></div>
+          <div class="sticky" style="background:var(--blue);--rot:-.4deg"><h4>1.3 Threat modeling</h4><ul><li>STRIDE</li><li>mapear CWE</li><li>Injection no modelo</li></ul></div>
+          <div class="sticky" style="background:var(--green);--rot:.8deg"><h4>1.4 LGPD / dados</h4><ul><li>ROPA / PII</li><li>bases legais</li><li>AIPD se alto risco</li></ul></div>
+          <div class="sticky" style="background:var(--pink);--rot:-1deg"><h4>1.5 Superfície & CVE</h4><ul><li>OWASP Top 10</li><li>deps com CVE</li><li>attack surface</li></ul></div>
+          <div class="sticky" style="background:var(--violet);--rot:.5deg"><h4>1.6 Plano & RACI</h4><ul><li>SAMM / SSDF</li><li>gates de segurança</li><li>cronograma</li></ul></div>
+        </div>
+        <div class="note"><strong>Ferramentas:</strong> Threat Dragon · ASVS checklist · NVD · <strong>Artefatos:</strong> SRS-Sec · DFD · Threat Model</div>
+      </div>
+
+      <!-- Stage 2 -->
+      <div class="stage-panel" id="stage-2">
+        <h3>2. Design e Prototipação Segura</h3>
+        <p class="muted">Atividade 1 (arquitetura, UI, APIs) + escolhas cripto e auth do SSDLC.</p>
+        <div class="grid">
+          <div class="sticky" style="background:var(--green);--rot:1deg"><h4>2.1 Arquitetura</h4><ul><li>C4 + zonas de confiança</li><li>defesa em profundidade</li><li>ADRs de segurança</li></ul></div>
+          <div class="sticky" style="background:#c3fae8;--rot:-1deg"><h4>2.2 Modelo de dados</h4><ul><li>classificação PII</li><li>hash de senha</li><li>retenção/expurgo</li></ul></div>
+          <div class="sticky" style="background:var(--yellow);--rot:.5deg"><h4>2.3 Criptografia ★</h4><ul><li>TLS 1.3</li><li>AES-256-GCM</li><li>Argon2id / bcrypt</li></ul></div>
+          <div class="sticky" style="background:var(--green);--rot:-.6deg"><h4>2.4 AuthN/AuthZ</h4><ul><li>política de senha</li><li>anti-IDOR</li><li>sessão segura</li></ul></div>
+          <div class="sticky" style="background:#d3f9d8;--rot:1deg"><h4>2.5 Contratos de API</h4><ul><li>OpenAPI estrito</li><li>validação whitelist</li><li>erros sem vazamento</li></ul></div>
+          <div class="sticky" style="background:var(--orange);--rot:-.4deg"><h4>2.6 Logging</h4><ul><li>sem segredos/PII</li><li>eventos de auth</li><li>playbook IR</li></ul></div>
+        </div>
+        <div class="note"><strong>Variação (slide):</strong> Rede AES-256 / AES+RSA / 3DES✗ · Senha Argon2id / bcrypt / SHA-256✗</div>
+      </div>
+
+      <!-- Stage 3 -->
+      <div class="stage-panel" id="stage-3">
+        <h3>3. Desenvolvimento (Codificação Segura)</h3>
+        <p class="muted">Atividade 1 (implementação) + Atividade 2 (anti-Injection) + Keyring (credenciais).</p>
+        <div class="grid">
+          <div class="sticky" style="background:var(--violet);--rot:-1deg"><h4>3.1 Ambiente & secrets</h4><ul><li>Keyring / Vault</li><li>.env no .gitignore</li><li>sem hardcode</li></ul></div>
+          <div class="sticky" style="background:#e5dbff;--rot:1deg"><h4>3.2 Anti-Injection</h4><ul><li>prepared statements</li><li>ORM / query builder</li><li>SonarLint / SAST</li></ul></div>
+          <div class="sticky" style="background:var(--violet);--rot:-.4deg"><h4>3.3 Auth segura</h4><ul><li>senha forte</li><li>rate limit</li><li>checagem AuthZ</li></ul></div>
+          <div class="sticky" style="background:var(--green);--rot:.7deg"><h4>3.4 Dados / LGPD</h4><ul><li>minimização</li><li>mascaramento</li><li>HTTPS</li></ul></div>
+          <div class="sticky" style="background:var(--pink);--rot:-1deg"><h4>3.5 Deps / CVE</h4><ul><li>SCA</li><li>SBOM</li><li>patch SLA</li></ul></div>
+          <div class="sticky" style="background:#d0bfff;--rot:.4deg"><h4>3.6 Review & erros</h4><ul><li>PR checklist</li><li>erros genéricos</li><li>logs técnicos</li></ul></div>
+        </div>
+      </div>
+
+      <!-- Stage 4 -->
+      <div class="stage-panel" id="stage-4">
+        <h3>4. Teste</h3>
+        <p class="muted">Atividade 1 (testes) + Atividade 9 (tipos de teste de segurança dos casos).</p>
+        <div class="grid">
+          <div class="sticky" style="background:var(--orange);--rot:1deg"><h4>4.1 Plano WSTG/ASVS</h4><ul><li>casos negativos</li><li>dados sintéticos</li></ul></div>
+          <div class="sticky" style="background:#ffe8cc;--rot:-1deg"><h4>4.2 SAST</h4><ul><li>CodeQL / Sonar</li><li>CWE tagging</li></ul></div>
+          <div class="sticky" style="background:var(--orange);--rot:.5deg"><h4>4.3 DAST</h4><ul><li>ZAP / Burp</li><li>IDOR / Injection</li></ul></div>
+          <div class="sticky" style="background:#ffd8a8;--rot:-.7deg"><h4>4.4 Auth & sessão</h4><ul><li>senha fraca</li><li>brute force</li><li>logout/cache</li></ul></div>
+          <div class="sticky" style="background:var(--green);--rot:1deg"><h4>4.5 Privacidade</h4><ul><li>PII em erro/log?</li><li>LGPD Art.18</li></ul></div>
+          <div class="sticky" style="background:var(--pink);--rot:-.3deg"><h4>4.6 Pentest / aceite</h4><ul><li>CVSS</li><li>sign-off</li></ul></div>
+        </div>
+      </div>
+
+      <!-- Stage 5 (Monitoramento) -->
+      <div class="stage-panel" id="stage-5">
+        <h3>5. Monitoramento / Manutenção</h3>
+        <p class="muted">Atividade 1 (Manutenção: bugs, evolução, patches) + monitoramento SSDLC.</p>
+        <div class="grid">
+          <div class="sticky" style="background:var(--pink);--rot:1deg"><h4>5.1 Runtime / SIEM</h4><ul><li>falhas de login</li><li>anomalias</li></ul></div>
+          <div class="sticky" style="background:#ffc9c9;--rot:-1deg"><h4>5.2 CVEs & patches</h4><ul><li>NVD / KEV</li><li>atualizações de segurança</li></ul></div>
+          <div class="sticky" style="background:var(--orange);--rot:.5deg"><h4>5.3 Change control</h4><ul><li>versionamento</li><li>canary / rollback</li></ul></div>
+          <div class="sticky" style="background:var(--pink);--rot:-.6deg"><h4>5.4 Incidentes</h4><ul><li>contain / eradicate</li><li>post-mortem</li></ul></div>
+          <div class="sticky" style="background:var(--green);--rot:1deg"><h4>5.5 LGPD Art.48</h4><ul><li>ANPD / titulares</li><li>dossiê</li></ul></div>
+          <div class="sticky" style="background:var(--violet);--rot:-.3deg"><h4>5.6 Melhoria LPS</h4><ul><li>KPIs / MTTR</li><li>SAMM</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== LABS ===================== -->
+    <section class="section rough" id="labs">
+      <h2>🧪 Labs interativos — práticas de desenvolvimento seguro</h2>
+      <p class="muted">Simulações <strong>client-side</strong> (dados fictícios em memória). Demonstram controles das Atividades 2 e 9. Nenhuma credencial real é enviada a servidor.</p>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="on" data-lab="inj">Anti-Injection</button>
+        <button type="button" data-lab="idor">Anti-IDOR</button>
+        <button type="button" data-lab="pwd">Senha & brute-force</button>
+        <button type="button" data-lab="err">Erros seguros</button>
+        <button type="button" data-lab="sess">Sessão / logout</button>
+      </div>
+
+      <!-- LAB Injection -->
+      <div class="lab-panel on" id="lab-inj">
+        <h3>Atividade 2 — Injection (OWASP A03 · CWE-89)</h3>
+        <div class="lab">
+          <div class="box rough bad">
+            <h4>❌ Inseguro (concatenação)</h4>
+            <label for="qBad">Busca de usuário</label>
+            <input id="qBad" value="alice' OR '1'='1" autocomplete="off" />
+            <button class="action danger" type="button" id="runBad">Executar SQL inseguro</button>
+            <div class="out" id="outBad" aria-live="polite"></div>
+          </div>
+          <div class="box rough ok">
+            <h4>✅ Seguro (parametrizado)</h4>
+            <label for="qOk">Busca de usuário</label>
+            <input id="qOk" value="alice' OR '1'='1" autocomplete="off" />
+            <button class="action" type="button" id="runOk">Executar consulta segura</button>
+            <div class="out" id="outOk" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="note">Mitigações da Atividade 2: prepared statements · ORM · não concatenar input · SonarLint/SAST na IDE.</div>
+      </div>
+
+      <!-- LAB IDOR -->
+      <div class="lab-panel" id="lab-idor">
+        <h3>Atividade 9 · Caso 1 — Broken Access Control / IDOR (A01 · CWE-639)</h3>
+        <p>Você está autenticado como <strong>aluno id=1 (Ana)</strong>. Tente abrir o boletim de outro aluno alterando o ID.</p>
+        <div class="lab">
+          <div class="box rough">
+            <label for="studentId">URL simulada: /boletim?id=</label>
+            <input id="studentId" type="number" min="1" max="5" value="2" />
+            <button class="action secondary" type="button" id="btnInsecureIdor">Acesso inseguro (só confia no ID)</button>
+            <button class="action" type="button" id="btnSecureIdor">Acesso seguro (valida sessão)</button>
+            <div class="out" id="outIdor" aria-live="polite"></div>
+          </div>
+          <div class="box rough">
+            <h4>Resultado esperado (sistema seguro)</h4>
+            <p>HTTP <strong>403</strong> (ou 404) se o recurso não pertencer ao usuário da sessão — nunca exibir dados de terceiros.</p>
+            <p class="muted">Testes: pentest · SAST de authz · black-box manipulando URL.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB Password -->
+      <div class="lab-panel" id="lab-pwd">
+        <h3>Atividade 9 · Caso 2 — Senha fraca & tentativas (A07 · CWE-521 / CWE-307)</h3>
+        <div class="lab">
+          <div class="box rough">
+            <label for="newPwd">Cadastrar senha</label>
+            <input id="newPwd" type="password" autocomplete="new-password" placeholder="digite uma senha" />
+            <button class="action" type="button" id="btnCheckPwd">Validar política</button>
+            <div class="out" id="outPwd" aria-live="polite"></div>
+            <hr style="border:none;border-top:2px dashed #ccc;margin:1rem 0" />
+            <label for="loginTry">Simular login (senha correta: <span class="mono">Segura!2026</span>)</label>
+            <input id="loginTry" type="password" autocomplete="off" />
+            <button class="action secondary" type="button" id="btnLoginTry">Tentar login</button>
+            <div class="out" id="outLogin" aria-live="polite"></div>
+          </div>
+          <div class="box rough">
+            <h4>Política aplicada</h4>
+            <ul>
+              <li>≥ 10 caracteres</li>
+              <li>maiúscula, minúscula, dígito e símbolo</li>
+              <li>bloqueio de senhas comuns (123456, password…)</li>
+              <li>lockout após 5 falhas (atraso / bloqueio temporário)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- LAB Errors -->
+      <div class="lab-panel" id="lab-err">
+        <h3>Atividade 9 · Caso 3 — Mensagem de erro (A05 · CWE-209)</h3>
+        <div class="lab">
+          <div class="box rough bad">
+            <h4>❌ Erro inseguro</h4>
+            <button class="action danger" type="button" id="btnErrBad">Simular falha de DB</button>
+            <div class="out" id="outErrBad" aria-live="polite"></div>
+          </div>
+          <div class="box rough ok">
+            <h4>✅ Erro seguro</h4>
+            <button class="action" type="button" id="btnErrOk">Simular falha tratada</button>
+            <div class="out" id="outErrOk" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="note">Detalhes técnicos vão para <strong>logs internos</strong>, nunca para a UI do usuário.</div>
+      </div>
+
+      <!-- LAB Session -->
+      <div class="lab-panel" id="lab-sess">
+        <h3>Atividade 9 · Caso 4 — Sessão após logout (CWE-613)</h3>
+        <div class="lab">
+          <div class="box rough">
+            <p>Status: <span id="sessBadge" class="badge bad">deslogado</span></p>
+            <button class="action" type="button" id="btnLogin">Login</button>
+            <button class="action secondary" type="button" id="btnArea">Abrir área restrita</button>
+            <button class="action danger" type="button" id="btnLogout">Logout (invalida sessão)</button>
+            <button class="action secondary" type="button" id="btnBack">Simular “Voltar” do navegador</button>
+            <div class="out" id="outSess" aria-live="polite"></div>
+          </div>
+          <div class="box rough">
+            <h4>Controles</h4>
+            <ul>
+              <li>invalidar token no servidor no logout</li>
+              <li>headers anti-cache em páginas autenticadas</li>
+              <li>nova requisição a recurso protegido → login</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CREDENCIAIS ===================== -->
+    <section class="section rough" id="credenciais">
+      <h2>🔐 Gerenciar Credenciais — Keyring (Atividades 3–6)</h2>
+      <p>Proteção das credenciais de acesso ao banco com cofre do sistema operacional (biblioteca <strong>Keyring</strong> em Python), evitando senha no código, em <span class="mono">.env</span> commitado ou em logs.</p>
+
+      <div class="lab">
+        <div class="box rough">
+          <h3>Backends nativos</h3>
+          <table>
+            <thead><tr><th>SO</th><th>Backend</th></tr></thead>
+            <tbody>
+              <tr><td>macOS</td><td>Keychain</td></tr>
+              <tr><td>Windows</td><td>Credential Manager</td></tr>
+              <tr><td>Linux</td><td>Secret Service (GNOME Keyring / KWallet)</td></tr>
+            </tbody>
+          </table>
+          <h3>Fluxo</h3>
+          <ol>
+            <li><span class="mono">keyring.set_password(service, user, secret)</span> — grava no cofre</li>
+            <li>App chama <span class="mono">keyring.get_password(...)</span> em runtime</li>
+            <li>Conecta ao DB sem segredo no repositório</li>
+          </ol>
+        </div>
+        <div class="box rough">
+          <h3>Demo educativa (não é Keyring real)</h3>
+          <p class="muted">No browser não há Keychain. Simulamos um “cofre” em memória da sessão — o segredo <strong>não</strong> aparece no código-fonte da página como constante de produção.</p>
+          <label for="vaultUser">Usuário DB</label>
+          <input id="vaultUser" value="app_user" autocomplete="off" />
+          <label for="vaultSecret">Senha DB</label>
+          <input id="vaultSecret" type="password" value="Nao-Comitar-Esta-Senha!" autocomplete="off" />
+          <button class="action" type="button" id="btnVaultSave">Salvar no cofre simulado</button>
+          <button class="action secondary" type="button" id="btnVaultUse">Usar na “conexão”</button>
+          <button class="action danger" type="button" id="btnVaultClear">Limpar cofre</button>
+          <div class="out" id="outVault" aria-live="polite"></div>
+          <div class="note"><strong>Produção (containers):</strong> preferir Vault / AWS Secrets Manager / Azure Key Vault / secrets do orquestrador.</div>
+        </div>
+      </div>
+
+      <pre class="rough" style="padding:1rem;overflow:auto;background:#fffef8;font-size:.95rem"><code># Referência Python (Atividade Keyring) — NÃO coloque a senha real no Git
+import keyring
+
+SERVICE = "minha-app-db"
+# setup único (ambiente seguro):
+# keyring.set_password(SERVICE, "usuario_db", "senha_segura")
+
+def conectar():
+    user = "usuario_db"
+    senha = keyring.get_password(SERVICE, user)
+    if not senha:
+        raise RuntimeError("Credencial ausente no cofre do SO")
+    # usar driver com prepared statements / TLS
+    return {"user": user, "password": "***"}  # nunca logar senha
+</code></pre>
+    </section>
+
+    <!-- ===================== CASOS RESUMO ===================== -->
+    <section class="section rough" id="casos">
+      <h2>📋 Atividade 9 — Mapa dos estudos de caso</h2>
+      <table>
+        <thead>
+          <tr><th>Caso</th><th>Problema</th><th>OWASP</th><th>CWE</th><th>Controle neste projeto</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1 Controle de acesso</td>
+            <td>IDOR via parâmetro na URL</td>
+            <td>A01 Broken Access Control</td>
+            <td>CWE-639 / 285</td>
+            <td>Lab Anti-IDOR — valida sessão vs recurso</td>
+          </tr>
+          <tr>
+            <td>2 Senha fraca</td>
+            <td>Aceita 123456; sem limite de tentativas</td>
+            <td>A07 Authentication Failures</td>
+            <td>CWE-521 / 307</td>
+            <td>Lab Senha & brute-force</td>
+          </tr>
+          <tr>
+            <td>3 Mensagem de erro</td>
+            <td>Vaza host DB, tabelas, stack</td>
+            <td>A05 Security Misconfiguration</td>
+            <td>CWE-209</td>
+            <td>Lab Erros seguros</td>
+          </tr>
+          <tr>
+            <td>4 Sessão</td>
+            <td>“Voltar” após logout ainda mostra área restrita</td>
+            <td>A07 / A01</td>
+            <td>CWE-613</td>
+            <td>Lab Sessão / logout</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ===================== REFS ===================== -->
+    <section class="section rough" id="refs">
+      <h2>📚 Referências</h2>
+      <ul>
+        <li>OWASP Top 10 · ASVS · Testing Guide (WSTG) · Cheat Sheets</li>
+        <li>MITRE CWE (89, 209, 285, 307, 521, 613, 639) · CVE / NVD / CISA KEV</li>
+        <li>NIST SSDF (SP 800-218) · SP 800-63B · SP 800-88</li>
+        <li>ISO/IEC 27001 · 27034 · SEI CERT Coding Standards</li>
+        <li>LGPD (Lei 13.709/2018) — Arts. 6º, 46–48</li>
+        <li>Python Keyring — cofre de credenciais do SO</li>
+      </ul>
+      <p class="muted">Documentação de rastreabilidade: <span class="mono">RASTREABILIDADE-ATIVIDADES.md</span></p>
+    </section>
+  </main>
+
+  <footer>Projeto Final · LPS-SSDLC · estilo Excalidraw · uso educacional · sem backend</footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // -------- CSP-friendly helpers --------
+      function esc(s) {
+        return String(s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // -------- Fake DB (demo) --------
+      const USERS = [
+        { id: 1, name: 'Ana', role: 'student', grade: '9.0' },
+        { id: 2, name: 'Bruno', role: 'student', grade: '7.5' },
+        { id: 3, name: 'Carla', role: 'student', grade: '8.2' }
+      ];
+      const SESSION_OWNER_ID = 1; // Ana logada
+      const COMMON = new Set(['123456', 'password', 'senha', 'qwerty', 'admin', '12345678', 'abc123']);
+
+      // -------- Stage navigation --------
+      const pills = document.querySelectorAll('.pill');
+      pills.forEach(function (p) {
+        p.addEventListener('click', function () {
+          const id = p.getAttribute('data-stage');
+          pills.forEach(function (x) { x.classList.toggle('active', x === p); });
+          document.querySelectorAll('.stage-panel').forEach(function (panel) {
+            panel.classList.toggle('on', panel.id === 'stage-' + id);
+          });
+        });
+      });
+
+      // -------- Lab tabs --------
+      document.querySelectorAll('.tabs button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.tabs button').forEach(function (b) { b.classList.remove('on'); });
+          btn.classList.add('on');
+          const lab = btn.getAttribute('data-lab');
+          document.querySelectorAll('.lab-panel').forEach(function (p) {
+            p.classList.toggle('on', p.id === 'lab-' + lab);
+          });
+        });
+      });
+
+      // -------- Injection lab --------
+      document.getElementById('runBad').addEventListener('click', function () {
+        const q = document.getElementById('qBad').value;
+        const sql = "SELECT * FROM users WHERE name = '" + q + "'";
+        const injected = /('|--|;|\bor\b|\bunion\b)/i.test(q);
+        let msg = 'SQL gerado:\n' + sql + '\n\n';
+        if (injected) {
+          msg += '⚠️ Injection detectada na simulação — retornaria TODOS os usuários.\n';
+          msg += USERS.map(function (u) { return u.id + ' ' + u.name; }).join('\n');
+        } else {
+          const hit = USERS.filter(function (u) { return u.name.toLowerCase() === q.toLowerCase(); });
+          msg += hit.length ? JSON.stringify(hit) : 'Nenhum resultado';
+        }
+        document.getElementById('outBad').textContent = msg;
+      });
+
+      document.getElementById('runOk').addEventListener('click', function () {
+        const q = document.getElementById('qOk').value;
+        // Parametrizado: o valor NÃO altera a estrutura do SQL
+        const sql = 'SELECT * FROM users WHERE name = ?';
+        const hit = USERS.filter(function (u) { return u.name.toLowerCase() === q.toLowerCase(); });
+        let msg = 'SQL fixo:\n' + sql + '\nParâmetro: ' + JSON.stringify(q) + '\n\n';
+        msg += hit.length
+          ? 'Resultado legítimo: ' + JSON.stringify(hit)
+          : 'Nenhum usuário com esse nome (payload tratado como dado, não como código).';
+        document.getElementById('outOk').textContent = msg;
+      });
+
+      // -------- IDOR lab --------
+      function renderIdor(secure) {
+        const raw = document.getElementById('studentId').value;
+        const id = Number.parseInt(raw, 10);
+        const out = document.getElementById('outIdor');
+        if (!Number.isFinite(id) || id < 1) {
+          out.textContent = 'ID inválido.';
+          return;
+        }
+        const row = USERS.find(function (u) { return u.id === id; });
+        if (!secure) {
+          out.innerHTML = row
+            ? '<span class="badge bad">INSEGURO</span> Exibindo boletim de <strong>' + esc(row.name) + '</strong>: nota ' + esc(row.grade) + ' — IDOR!'
+            : '<span class="badge info">404</span> Aluno inexistente (mas a falha de authz já ocorreu na lógica).';
+          return;
+        }
+        if (id !== SESSION_OWNER_ID) {
+          out.innerHTML = '<span class="badge ok">403 Forbidden</span> Sessão=Ana(id=1) não autorizada para recurso id=' + esc(id) + '.';
+          return;
+        }
+        out.innerHTML = row
+          ? '<span class="badge ok">200</span> Boletim de ' + esc(row.name) + ': nota ' + esc(row.grade)
+          : '<span class="badge info">404</span>';
+      }
+      document.getElementById('btnInsecureIdor').addEventListener('click', function () { renderIdor(false); });
+      document.getElementById('btnSecureIdor').addEventListener('click', function () { renderIdor(true); });
+
+      // -------- Password policy --------
+      function validatePassword(pw) {
+        const issues = [];
+        if (pw.length < 10) issues.push('mínimo 10 caracteres');
+        if (!/[a-z]/.test(pw)) issues.push('falta minúscula');
+        if (!/[A-Z]/.test(pw)) issues.push('falta maiúscula');
+        if (!/[0-9]/.test(pw)) issues.push('falta dígito');
+        if (!/[^A-Za-z0-9]/.test(pw)) issues.push('falta símbolo');
+        if (COMMON.has(pw.toLowerCase())) issues.push('senha comum bloqueada');
+        return issues;
+      }
+      document.getElementById('btnCheckPwd').addEventListener('click', function () {
+        const pw = document.getElementById('newPwd').value;
+        const issues = validatePassword(pw);
+        const el = document.getElementById('outPwd');
+        if (!pw) { el.textContent = 'Informe uma senha.'; return; }
+        el.innerHTML = issues.length
+          ? '<span class="badge bad">REJEITADA</span> ' + esc(issues.join('; '))
+          : '<span class="badge ok">ACEITA</span> Atende CWE-521 / política forte.';
+      });
+
+      let fails = 0;
+      let lockedUntil = 0;
+      document.getElementById('btnLoginTry').addEventListener('click', function () {
+        const el = document.getElementById('outLogin');
+        const now = Date.now();
+        if (now < lockedUntil) {
+          const sec = Math.ceil((lockedUntil - now) / 1000);
+          el.innerHTML = '<span class="badge bad">BLOQUEADO</span> Aguarde ' + sec + 's (CWE-307).';
+          return;
+        }
+        const tryPw = document.getElementById('loginTry').value;
+        if (tryPw === 'Segura!2026') {
+          fails = 0;
+          el.innerHTML = '<span class="badge ok">OK</span> Autenticado (demo).';
+          return;
+        }
+        fails += 1;
+        if (fails >= 5) {
+          lockedUntil = now + 15000;
+          fails = 0;
+          el.innerHTML = '<span class="badge bad">LOCKOUT</span> 5 falhas — bloqueio 15s.';
+        } else {
+          el.innerHTML = '<span class="badge bad">FALHA</span> Tentativa ' + fails + '/5. Mensagem genérica: credenciais inválidas.';
+        }
+      });
+
+      // -------- Safe errors --------
+      document.getElementById('btnErrBad').addEventListener('click', function () {
+        document.getElementById('outErrBad').textContent =
+          'psycopg2.OperationalError: connection to server at "db.prod.internal:5432" failed\n' +
+          'DETAIL: relation "tb_alunos_pii" does not exist\n' +
+          'HINT: server version PostgreSQL 14.9 on Ubuntu\n' +
+          'Stack: File "/app/repo/services/notas.py", line 88';
+      });
+      document.getElementById('btnErrOk').addEventListener('click', function () {
+        const corr = 'ERR-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+        document.getElementById('outErrOk').innerHTML =
+          '<span class="badge ok">UI</span> Não foi possível concluir a operação. Código: <strong>' + esc(corr) + '</strong>\n' +
+          '<span class="badge info">LOG</span> (somente interno) correlation_id=' + esc(corr) + ' — detalhes técnicos omitidos na resposta.';
+      });
+
+      // -------- Session --------
+      let session = null; // { token, user }
+      const revoked = new Set();
+      const badge = document.getElementById('sessBadge');
+      const outSess = document.getElementById('outSess');
+
+      function paintSess() {
+        if (session && !revoked.has(session.token)) {
+          badge.className = 'badge ok';
+          badge.textContent = 'logado (' + session.user + ')';
+        } else {
+          badge.className = 'badge bad';
+          badge.textContent = 'deslogado';
+        }
+      }
+      document.getElementById('btnLogin').addEventListener('click', function () {
+        session = { token: 'tok_' + Math.random().toString(36).slice(2), user: 'Ana' };
+        outSess.textContent = 'Login OK. Token de sessão emitido.';
+        paintSess();
+      });
+      document.getElementById('btnArea').addEventListener('click', function () {
+        if (session && !revoked.has(session.token)) {
+          outSess.innerHTML = '<span class="badge ok">ÁREA RESTRITA</span> Olá, ' + esc(session.user) + ' — boletim confidencial.';
+        } else {
+          outSess.innerHTML = '<span class="badge bad">REDIRECIONADO /login</span> Sessão ausente ou invalidada.';
+        }
+      });
+      document.getElementById('btnLogout').addEventListener('click', function () {
+        if (session) revoked.add(session.token);
+        session = null;
+        outSess.textContent = 'Logout: token revogado no “servidor”. Cache da UI limpo.';
+        paintSess();
+      });
+      document.getElementById('btnBack').addEventListener('click', function () {
+        // Simula voltar: tenta reabrir área com token antigo (se houver histórico local)
+        if (session && !revoked.has(session.token)) {
+          outSess.innerHTML = '<span class="badge ok">Ainda autenticado</span>';
+        } else {
+          outSess.innerHTML = '<span class="badge ok">BLOQUEADO</span> “Voltar” não reabre área restrita — sessão invalidada + anti-cache.';
+        }
+        paintSess();
+      });
+
+      // -------- Vault simulation (Keyring concept) --------
+      const memoryVault = Object.create(null);
+      document.getElementById('btnVaultSave').addEventListener('click', function () {
+        const u = document.getElementById('vaultUser').value.trim();
+        const s = document.getElementById('vaultSecret').value;
+        if (!u || !s) {
+          document.getElementById('outVault').textContent = 'Usuário/senha obrigatórios.';
+          return;
+        }
+        memoryVault[u] = s;
+        document.getElementById('vaultSecret').value = '';
+        document.getElementById('outVault').innerHTML =
+          '<span class="badge ok">COFRE</span> Segredo armazenado para service=<span class="mono">minha-app-db</span>, user=' + esc(u) + '. Campo limpo na UI.';
+      });
+      document.getElementById('btnVaultUse').addEventListener('click', function () {
+        const u = document.getElementById('vaultUser').value.trim();
+        const s = memoryVault[u];
+        if (!s) {
+          document.getElementById('outVault').innerHTML = '<span class="badge bad">ERRO</span> Credencial ausente no cofre.';
+          return;
+        }
+        document.getElementById('outVault').innerHTML =
+          '<span class="badge ok">CONECTADO</span> (simulado) user=' + esc(u) + ' password=' + '*'.repeat(Math.min(12, s.length)) +
+          ' — senha mascarada; nunca logar valor real.';
+      });
+      document.getElementById('btnVaultClear').addEventListener('click', function () {
+        Object.keys(memoryVault).forEach(function (k) { delete memoryVault[k]; });
+        document.getElementById('outVault').textContent = 'Cofre limpo.';
+      });
+
+      document.getElementById('btnPrint').addEventListener('click', function () {
+        document.querySelectorAll('.stage-panel').forEach(function (p) { p.classList.add('on'); });
+        document.querySelectorAll('.lab-panel').forEach(function (p) { p.classList.add('on'); });
+        window.print();
+      });
+    })();
+  </script>
+</body>
+</html>

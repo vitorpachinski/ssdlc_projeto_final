@@ -497,8 +497,8 @@
   <main class="wrap">
     <header class="hero rough">
       <h1>Linha de Processo de Software Seguro</h1>
-      <p>Projeto final unificado · SSDLC + práticas das Atividades 1, 2, 3–6 (Keyring) e 9</p>
-      <p><strong>Equipe:</strong> Gabriela Lustosa Soares · Pedro Henrique Lopes · Vitor Henrique Pachinski · Raphael
+      <p>Projeto final SSDLC · Desenvolvimento Seguro</p>
+      <p><strong>Equipe:</strong> Pedro Henrique Lopes · Vitor Henrique Pachinski · Raphael
         Anderson Schelian</p>
       <p class="muted">PUC · Sicredi Planalto das Águas · Desenvolvimento Seguro · 2026</p>
       <div class="chips">
@@ -547,13 +547,14 @@
             </ul>
           </div>
           <div class="sticky" style="background:var(--orange);--rot:.4deg">
-            <h4>1.2 Requisitos de Segurança</h4>
+            <h4>1.2 Classificação de Ativos</h4>
             <ul>
-              <li>OWASP ASVS</li>
-              <li>Security User Stories</li>
-              <li>Abuse Cases</li>
-              <li>Menor privilégio</li>
-              <li>Nunca confiar no input</li>
+              <li>Inventário de ativos</li>
+              <li>Classificação por criticidade</li>
+              <li>Dados pessoais (PII)</li>
+              <li>Dados financeiros</li>
+              <li>Credenciais e chaves</li>
+              <li>APIs e infraestrutura</li>
             </ul>
           </div>
 
@@ -632,14 +633,41 @@
           <strong>Referências:</strong>
           <ul>
             <li>
-              <strong>1.2 Requisitos de Segurança:</strong>
+              <strong>1.2 Classificação de Ativos:</strong>
+              <a href="https://owaspsamm.org/model/governance/strategy-and-metrics/" target="_blank">
+                OWASP SAMM – Governance
+              </a>
+            </li>
+
+            <li>
+              <strong>1.2 Gestão de Ativos:</strong>
+              <a href="https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final" target="_blank">
+                NIST SP 800-53 – CM-8 Information System Component Inventory
+              </a>
+            </li>
+
+            <li>
+              <strong>1.2 Classificação de Dados:</strong>
+              <a href="https://www.iso.org/standard/27001" target="_blank">
+                ISO/IEC 27001 – Asset Management
+              </a>
+            </li>
+
+            <li>
+              <strong>1.2 Privacidade (PII):</strong>
+              <a href="https://www.iso.org/standard/71670.html" target="_blank">
+                ISO/IEC 27701 – Privacy Information Management
+              </a>
+            </li>
+            <li>
+              <strong>1.4 Requisitos de Segurança:</strong>
               <a href="https://owasp.org/www-project-application-security-verification-standard/" target="_blank">
                 OWASP ASVS (Application Security Verification Standard)
               </a>
             </li>
 
             <li>
-              <strong>1.2 Abuse Cases:</strong>
+              <strong>1.4 Abuse Cases:</strong>
               <a href="https://cheatsheetseries.owasp.org/cheatsheets/Abuse_Case_Cheat_Sheet.html" target="_blank">
                 OWASP Abuse Cases
               </a>

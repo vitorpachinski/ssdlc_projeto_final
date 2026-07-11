@@ -985,245 +985,328 @@
         </div>
       </div>
 
-      <!-- Stage 5 (Monitoramento) -->
+      <!-- Stage 5 (Monitoramento e Manutenção) -->
       <div class="stage-panel" id="stage-5">
-        <h3>5. Monitoramento / Manutenção</h3>
-        <p class="muted">Atividade 1 (Manutenção: bugs, evolução, patches) + monitoramento SSDLC.</p>
+        <h3>5. Monitoramento e Manutenção Segura</h3>
+        <p class="muted">
+          Objetivo: monitorar continuamente a aplicação em produção, responder a incidentes,
+          corrigir vulnerabilidades e garantir a evolução segura do sistema durante todo o seu ciclo de vida.
+        </p>
+
         <div class="grid">
+
           <div class="sticky" style="background:var(--pink);--rot:1deg">
-            <h4>5.1 Runtime / SIEM</h4>
+            <h4>5.1 Monitoramento e SIEM</h4>
             <ul>
-              <li>falhas de login</li>
-              <li>anomalias</li>
+              <li>Falhas de autenticação</li>
+              <li>Detecção de anomalias</li>
+              <li>Alertas de segurança</li>
+              <li>Monitoramento contínuo</li>
             </ul>
           </div>
+
           <div class="sticky" style="background:#ffc9c9;--rot:-1deg">
-            <h4>5.2 CVEs & patches</h4>
+            <h4>5.2 Gestão de Vulnerabilidades</h4>
             <ul>
-              <li>NVD / KEV</li>
-              <li>atualizações de segurança</li>
+              <li>Monitoramento de CVEs</li>
+              <li>Atualização de dependências</li>
+              <li>Aplicação de patches</li>
+              <li>Catálogo KEV</li>
             </ul>
           </div>
+
           <div class="sticky" style="background:var(--orange);--rot:.5deg">
-            <h4>5.3 Change control</h4>
+            <h4>5.3 Controle de Mudanças</h4>
             <ul>
-              <li>versionamento</li>
-              <li>canary / rollback</li>
+              <li>Versionamento</li>
+              <li>Deploy Canary</li>
+              <li>Rollback seguro</li>
+              <li>Aprovação de mudanças</li>
             </ul>
           </div>
+
           <div class="sticky" style="background:var(--pink);--rot:-.6deg">
-            <h4>5.4 Incidentes</h4>
+            <h4>5.4 Resposta a Incidentes</h4>
             <ul>
-              <li>contain / eradicate</li>
-              <li>post-mortem</li>
+              <li>Contenção</li>
+              <li>Erradicação</li>
+              <li>Recuperação</li>
+              <li>Post-Mortem</li>
             </ul>
           </div>
+
           <div class="sticky" style="background:var(--green);--rot:1deg">
-            <h4>5.5 LGPD Art.48</h4>
+            <h4>5.5 LGPD e Comunicação</h4>
             <ul>
-              <li>ANPD / titulares</li>
-              <li>dossiê</li>
+              <li>Notificação à ANPD</li>
+              <li>Comunicação aos titulares</li>
+              <li>Registro do incidente</li>
+              <li>Plano de resposta</li>
             </ul>
           </div>
+
           <div class="sticky" style="background:var(--violet);--rot:-.3deg">
-            <h4>5.6 Melhoria LPS</h4>
+            <h4>5.6 Melhoria Contínua</h4>
             <ul>
-              <li>KPIs / MTTR</li>
-              <li>SAMM</li>
+              <li>KPIs e métricas</li>
+              <li>MTTR e MTTD</li>
+              <li>Revisão do SSDLC</li>
+              <li>OWASP SAMM</li>
             </ul>
           </div>
         </div>
+        <div class="note">
+          <strong>Ferramentas:</strong>
+          SIEM · WAF · EDR · Dependabot · Snyk · GitHub Security · NVD
+          <hr>
+          <strong>Referências:</strong>
+          <ul>
+            <li>
+              <strong>5.1 Monitoramento:</strong>
+              <a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html" target="_blank">
+                OWASP Logging Cheat Sheet
+              </a>
+            </li>
+            <li>
+              <strong>5.2 Vulnerabilidades:</strong>
+              <a href="https://nvd.nist.gov/" target="_blank">
+                National Vulnerability Database (NVD)
+              </a>
+            </li>
+            <li>
+              <strong>5.2 Vulnerabilidades Exploradas:</strong>
+              <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank">
+                CISA Known Exploited Vulnerabilities (KEV)
+              </a>
+            </li>
+            <li>
+              <strong>5.3 Gerenciamento de Mudanças:</strong>
+              <a href="https://owaspsamm.org/model/operations/" target="_blank">
+                OWASP SAMM – Operations
+              </a>
+            </li>
+            <li>
+              <strong>5.4 Resposta a Incidentes:</strong>
+              <a href="https://csrc.nist.gov/pubs/sp/800/61/r2/final" target="_blank">
+                NIST SP 800-61 – Computer Security Incident Handling Guide
+              </a>
+            </li>
+            <li>
+              <strong>5.5 LGPD:</strong>
+              <a href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2018/lei/l13709.htm" target="_blank">
+                Lei Geral de Proteção de Dados (Art. 48)
+              </a>
+            </li>
+            <li>
+              <strong>5.6 Melhoria Contínua:</strong>
+              <a href="https://owaspsamm.org/" target="_blank">
+                OWASP SAMM
+              </a>
+            </li>
+            <li>
+              <strong>SSDLC:</strong>
+              <a href="https://csrc.nist.gov/projects/ssdf" target="_blank">
+                NIST SSDF
+              </a>
+              ·
+              <a href="https://www.microsoft.com/securityengineering/sdl" target="_blank">
+                Microsoft SDL
+              </a>
+            </li>
+          </ul>
+        </div>
       </div>
-    </section>
 
-    <!-- ===================== LABS ===================== -->
-    <section class="section rough" id="labs">
-      <h2>🧪 Labs interativos — práticas de desenvolvimento seguro</h2>
-      <p class="muted">Simulações <strong>client-side</strong> (dados fictícios em memória). Demonstram controles das
-        Atividades 2 e 9. Nenhuma credencial real é enviada a servidor.</p>
+      <!-- ===================== LABS ===================== -->
+      <section class="section rough" id="labs">
+        <h2>🧪 Labs interativos — práticas de desenvolvimento seguro</h2>
+        <p class="muted">Simulações <strong>client-side</strong> (dados fictícios em memória). Demonstram controles das
+          Atividades 2 e 9. Nenhuma credencial real é enviada a servidor.</p>
 
-      <div class="tabs" role="tablist">
-        <button type="button" class="on" data-lab="inj">Anti-Injection</button>
-        <button type="button" data-lab="idor">Anti-IDOR</button>
-        <button type="button" data-lab="pwd">Senha & brute-force</button>
-        <button type="button" data-lab="err">Erros seguros</button>
-        <button type="button" data-lab="sess">Sessão / logout</button>
-      </div>
+        <div class="tabs" role="tablist">
+          <button type="button" class="on" data-lab="inj">Anti-Injection</button>
+          <button type="button" data-lab="idor">Anti-IDOR</button>
+          <button type="button" data-lab="pwd">Senha & brute-force</button>
+          <button type="button" data-lab="err">Erros seguros</button>
+          <button type="button" data-lab="sess">Sessão / logout</button>
+        </div>
 
-      <!-- LAB Injection -->
-      <div class="lab-panel on" id="lab-inj">
-        <h3>Atividade 2 — Injection (OWASP A03 · CWE-89)</h3>
+        <!-- LAB Injection -->
+        <div class="lab-panel on" id="lab-inj">
+          <h3>Atividade 2 — Injection (OWASP A03 · CWE-89)</h3>
+          <div class="lab">
+            <div class="box rough bad">
+              <h4>❌ Inseguro (concatenação)</h4>
+              <label for="qBad">Busca de usuário</label>
+              <input id="qBad" value="alice' OR '1'='1" autocomplete="off" />
+              <button class="action danger" type="button" id="runBad">Executar SQL inseguro</button>
+              <div class="out" id="outBad" aria-live="polite"></div>
+            </div>
+            <div class="box rough ok">
+              <h4>✅ Seguro (parametrizado)</h4>
+              <label for="qOk">Busca de usuário</label>
+              <input id="qOk" value="alice' OR '1'='1" autocomplete="off" />
+              <button class="action" type="button" id="runOk">Executar consulta segura</button>
+              <div class="out" id="outOk" aria-live="polite"></div>
+            </div>
+          </div>
+          <div class="note">Mitigações da Atividade 2: prepared statements · ORM · não concatenar input · SonarLint/SAST
+            na IDE.</div>
+        </div>
+
+        <!-- LAB IDOR -->
+        <div class="lab-panel" id="lab-idor">
+          <h3>Atividade 9 · Caso 1 — Broken Access Control / IDOR (A01 · CWE-639)</h3>
+          <p>Você está autenticado como <strong>aluno id=1 (Ana)</strong>. Tente abrir o boletim de outro aluno
+            alterando
+            o ID.</p>
+          <div class="lab">
+            <div class="box rough">
+              <label for="studentId">URL simulada: /boletim?id=</label>
+              <input id="studentId" type="number" min="1" max="5" value="2" />
+              <button class="action secondary" type="button" id="btnInsecureIdor">Acesso inseguro (só confia no
+                ID)</button>
+              <button class="action" type="button" id="btnSecureIdor">Acesso seguro (valida sessão)</button>
+              <div class="out" id="outIdor" aria-live="polite"></div>
+            </div>
+            <div class="box rough">
+              <h4>Resultado esperado (sistema seguro)</h4>
+              <p>HTTP <strong>403</strong> (ou 404) se o recurso não pertencer ao usuário da sessão — nunca exibir dados
+                de terceiros.</p>
+              <p class="muted">Testes: pentest · SAST de authz · black-box manipulando URL.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAB Password -->
+        <div class="lab-panel" id="lab-pwd">
+          <h3>Atividade 9 · Caso 2 — Senha fraca & tentativas (A07 · CWE-521 / CWE-307)</h3>
+          <div class="lab">
+            <div class="box rough">
+              <label for="newPwd">Cadastrar senha</label>
+              <input id="newPwd" type="password" autocomplete="new-password" placeholder="digite uma senha" />
+              <button class="action" type="button" id="btnCheckPwd">Validar política</button>
+              <div class="out" id="outPwd" aria-live="polite"></div>
+              <hr style="border:none;border-top:2px dashed #ccc;margin:1rem 0" />
+              <label for="loginTry">Simular login (senha correta: <span class="mono">Segura!2026</span>)</label>
+              <input id="loginTry" type="password" autocomplete="off" />
+              <button class="action secondary" type="button" id="btnLoginTry">Tentar login</button>
+              <div class="out" id="outLogin" aria-live="polite"></div>
+            </div>
+            <div class="box rough">
+              <h4>Política aplicada</h4>
+              <ul>
+                <li>≥ 10 caracteres</li>
+                <li>maiúscula, minúscula, dígito e símbolo</li>
+                <li>bloqueio de senhas comuns (123456, password…)</li>
+                <li>lockout após 5 falhas (atraso / bloqueio temporário)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAB Errors -->
+        <div class="lab-panel" id="lab-err">
+          <h3>Atividade 9 · Caso 3 — Mensagem de erro (A05 · CWE-209)</h3>
+          <div class="lab">
+            <div class="box rough bad">
+              <h4>❌ Erro inseguro</h4>
+              <button class="action danger" type="button" id="btnErrBad">Simular falha de DB</button>
+              <div class="out" id="outErrBad" aria-live="polite"></div>
+            </div>
+            <div class="box rough ok">
+              <h4>✅ Erro seguro</h4>
+              <button class="action" type="button" id="btnErrOk">Simular falha tratada</button>
+              <div class="out" id="outErrOk" aria-live="polite"></div>
+            </div>
+          </div>
+          <div class="note">Detalhes técnicos vão para <strong>logs internos</strong>, nunca para a UI do usuário.</div>
+        </div>
+
+        <!-- LAB Session -->
+        <div class="lab-panel" id="lab-sess">
+          <h3>Atividade 9 · Caso 4 — Sessão após logout (CWE-613)</h3>
+          <div class="lab">
+            <div class="box rough">
+              <p>Status: <span id="sessBadge" class="badge bad">deslogado</span></p>
+              <button class="action" type="button" id="btnLogin">Login</button>
+              <button class="action secondary" type="button" id="btnArea">Abrir área restrita</button>
+              <button class="action danger" type="button" id="btnLogout">Logout (invalida sessão)</button>
+              <button class="action secondary" type="button" id="btnBack">Simular “Voltar” do navegador</button>
+              <div class="out" id="outSess" aria-live="polite"></div>
+            </div>
+            <div class="box rough">
+              <h4>Controles</h4>
+              <ul>
+                <li>invalidar token no servidor no logout</li>
+                <li>headers anti-cache em páginas autenticadas</li>
+                <li>nova requisição a recurso protegido → login</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== CREDENCIAIS ===================== -->
+      <section class="section rough" id="credenciais">
+        <h2>🔐 Gerenciar Credenciais — Keyring (Atividades 3–6)</h2>
+        <p>Proteção das credenciais de acesso ao banco com cofre do sistema operacional (biblioteca
+          <strong>Keyring</strong> em Python), evitando senha no código, em <span class="mono">.env</span> commitado ou
+          em
+          logs.
+        </p>
+
         <div class="lab">
-          <div class="box rough bad">
-            <h4>❌ Inseguro (concatenação)</h4>
-            <label for="qBad">Busca de usuário</label>
-            <input id="qBad" value="alice' OR '1'='1" autocomplete="off" />
-            <button class="action danger" type="button" id="runBad">Executar SQL inseguro</button>
-            <div class="out" id="outBad" aria-live="polite"></div>
-          </div>
-          <div class="box rough ok">
-            <h4>✅ Seguro (parametrizado)</h4>
-            <label for="qOk">Busca de usuário</label>
-            <input id="qOk" value="alice' OR '1'='1" autocomplete="off" />
-            <button class="action" type="button" id="runOk">Executar consulta segura</button>
-            <div class="out" id="outOk" aria-live="polite"></div>
-          </div>
-        </div>
-        <div class="note">Mitigações da Atividade 2: prepared statements · ORM · não concatenar input · SonarLint/SAST
-          na IDE.</div>
-      </div>
-
-      <!-- LAB IDOR -->
-      <div class="lab-panel" id="lab-idor">
-        <h3>Atividade 9 · Caso 1 — Broken Access Control / IDOR (A01 · CWE-639)</h3>
-        <p>Você está autenticado como <strong>aluno id=1 (Ana)</strong>. Tente abrir o boletim de outro aluno alterando
-          o ID.</p>
-        <div class="lab">
           <div class="box rough">
-            <label for="studentId">URL simulada: /boletim?id=</label>
-            <input id="studentId" type="number" min="1" max="5" value="2" />
-            <button class="action secondary" type="button" id="btnInsecureIdor">Acesso inseguro (só confia no
-              ID)</button>
-            <button class="action" type="button" id="btnSecureIdor">Acesso seguro (valida sessão)</button>
-            <div class="out" id="outIdor" aria-live="polite"></div>
+            <h3>Backends nativos</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>SO</th>
+                  <th>Backend</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>macOS</td>
+                  <td>Keychain</td>
+                </tr>
+                <tr>
+                  <td>Windows</td>
+                  <td>Credential Manager</td>
+                </tr>
+                <tr>
+                  <td>Linux</td>
+                  <td>Secret Service (GNOME Keyring / KWallet)</td>
+                </tr>
+              </tbody>
+            </table>
+            <h3>Fluxo</h3>
+            <ol>
+              <li><span class="mono">keyring.set_password(service, user, secret)</span> — grava no cofre</li>
+              <li>App chama <span class="mono">keyring.get_password(...)</span> em runtime</li>
+              <li>Conecta ao DB sem segredo no repositório</li>
+            </ol>
           </div>
           <div class="box rough">
-            <h4>Resultado esperado (sistema seguro)</h4>
-            <p>HTTP <strong>403</strong> (ou 404) se o recurso não pertencer ao usuário da sessão — nunca exibir dados
-              de terceiros.</p>
-            <p class="muted">Testes: pentest · SAST de authz · black-box manipulando URL.</p>
+            <h3>Demo educativa (não é Keyring real)</h3>
+            <p class="muted">No browser não há Keychain. Simulamos um “cofre” em memória da sessão — o segredo
+              <strong>não</strong> aparece no código-fonte da página como constante de produção.
+            </p>
+            <label for="vaultUser">Usuário DB</label>
+            <input id="vaultUser" value="app_user" autocomplete="off" />
+            <label for="vaultSecret">Senha DB</label>
+            <input id="vaultSecret" type="password" value="Nao-Comitar-Esta-Senha!" autocomplete="off" />
+            <button class="action" type="button" id="btnVaultSave">Salvar no cofre simulado</button>
+            <button class="action secondary" type="button" id="btnVaultUse">Usar na “conexão”</button>
+            <button class="action danger" type="button" id="btnVaultClear">Limpar cofre</button>
+            <div class="out" id="outVault" aria-live="polite"></div>
+            <div class="note"><strong>Produção (containers):</strong> preferir Vault / AWS Secrets Manager / Azure Key
+              Vault / secrets do orquestrador.</div>
           </div>
         </div>
-      </div>
 
-      <!-- LAB Password -->
-      <div class="lab-panel" id="lab-pwd">
-        <h3>Atividade 9 · Caso 2 — Senha fraca & tentativas (A07 · CWE-521 / CWE-307)</h3>
-        <div class="lab">
-          <div class="box rough">
-            <label for="newPwd">Cadastrar senha</label>
-            <input id="newPwd" type="password" autocomplete="new-password" placeholder="digite uma senha" />
-            <button class="action" type="button" id="btnCheckPwd">Validar política</button>
-            <div class="out" id="outPwd" aria-live="polite"></div>
-            <hr style="border:none;border-top:2px dashed #ccc;margin:1rem 0" />
-            <label for="loginTry">Simular login (senha correta: <span class="mono">Segura!2026</span>)</label>
-            <input id="loginTry" type="password" autocomplete="off" />
-            <button class="action secondary" type="button" id="btnLoginTry">Tentar login</button>
-            <div class="out" id="outLogin" aria-live="polite"></div>
-          </div>
-          <div class="box rough">
-            <h4>Política aplicada</h4>
-            <ul>
-              <li>≥ 10 caracteres</li>
-              <li>maiúscula, minúscula, dígito e símbolo</li>
-              <li>bloqueio de senhas comuns (123456, password…)</li>
-              <li>lockout após 5 falhas (atraso / bloqueio temporário)</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <!-- LAB Errors -->
-      <div class="lab-panel" id="lab-err">
-        <h3>Atividade 9 · Caso 3 — Mensagem de erro (A05 · CWE-209)</h3>
-        <div class="lab">
-          <div class="box rough bad">
-            <h4>❌ Erro inseguro</h4>
-            <button class="action danger" type="button" id="btnErrBad">Simular falha de DB</button>
-            <div class="out" id="outErrBad" aria-live="polite"></div>
-          </div>
-          <div class="box rough ok">
-            <h4>✅ Erro seguro</h4>
-            <button class="action" type="button" id="btnErrOk">Simular falha tratada</button>
-            <div class="out" id="outErrOk" aria-live="polite"></div>
-          </div>
-        </div>
-        <div class="note">Detalhes técnicos vão para <strong>logs internos</strong>, nunca para a UI do usuário.</div>
-      </div>
-
-      <!-- LAB Session -->
-      <div class="lab-panel" id="lab-sess">
-        <h3>Atividade 9 · Caso 4 — Sessão após logout (CWE-613)</h3>
-        <div class="lab">
-          <div class="box rough">
-            <p>Status: <span id="sessBadge" class="badge bad">deslogado</span></p>
-            <button class="action" type="button" id="btnLogin">Login</button>
-            <button class="action secondary" type="button" id="btnArea">Abrir área restrita</button>
-            <button class="action danger" type="button" id="btnLogout">Logout (invalida sessão)</button>
-            <button class="action secondary" type="button" id="btnBack">Simular “Voltar” do navegador</button>
-            <div class="out" id="outSess" aria-live="polite"></div>
-          </div>
-          <div class="box rough">
-            <h4>Controles</h4>
-            <ul>
-              <li>invalidar token no servidor no logout</li>
-              <li>headers anti-cache em páginas autenticadas</li>
-              <li>nova requisição a recurso protegido → login</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== CREDENCIAIS ===================== -->
-    <section class="section rough" id="credenciais">
-      <h2>🔐 Gerenciar Credenciais — Keyring (Atividades 3–6)</h2>
-      <p>Proteção das credenciais de acesso ao banco com cofre do sistema operacional (biblioteca
-        <strong>Keyring</strong> em Python), evitando senha no código, em <span class="mono">.env</span> commitado ou em
-        logs.
-      </p>
-
-      <div class="lab">
-        <div class="box rough">
-          <h3>Backends nativos</h3>
-          <table>
-            <thead>
-              <tr>
-                <th>SO</th>
-                <th>Backend</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>macOS</td>
-                <td>Keychain</td>
-              </tr>
-              <tr>
-                <td>Windows</td>
-                <td>Credential Manager</td>
-              </tr>
-              <tr>
-                <td>Linux</td>
-                <td>Secret Service (GNOME Keyring / KWallet)</td>
-              </tr>
-            </tbody>
-          </table>
-          <h3>Fluxo</h3>
-          <ol>
-            <li><span class="mono">keyring.set_password(service, user, secret)</span> — grava no cofre</li>
-            <li>App chama <span class="mono">keyring.get_password(...)</span> em runtime</li>
-            <li>Conecta ao DB sem segredo no repositório</li>
-          </ol>
-        </div>
-        <div class="box rough">
-          <h3>Demo educativa (não é Keyring real)</h3>
-          <p class="muted">No browser não há Keychain. Simulamos um “cofre” em memória da sessão — o segredo
-            <strong>não</strong> aparece no código-fonte da página como constante de produção.
-          </p>
-          <label for="vaultUser">Usuário DB</label>
-          <input id="vaultUser" value="app_user" autocomplete="off" />
-          <label for="vaultSecret">Senha DB</label>
-          <input id="vaultSecret" type="password" value="Nao-Comitar-Esta-Senha!" autocomplete="off" />
-          <button class="action" type="button" id="btnVaultSave">Salvar no cofre simulado</button>
-          <button class="action secondary" type="button" id="btnVaultUse">Usar na “conexão”</button>
-          <button class="action danger" type="button" id="btnVaultClear">Limpar cofre</button>
-          <div class="out" id="outVault" aria-live="polite"></div>
-          <div class="note"><strong>Produção (containers):</strong> preferir Vault / AWS Secrets Manager / Azure Key
-            Vault / secrets do orquestrador.</div>
-        </div>
-      </div>
-
-      <pre class="rough" style="padding:1rem;overflow:auto;background:#fffef8;font-size:.95rem"><code># Referência Python (Atividade Keyring) — NÃO coloque a senha real no Git
+        <pre class="rough" style="padding:1rem;overflow:auto;background:#fffef8;font-size:.95rem"><code># Referência Python (Atividade Keyring) — NÃO coloque a senha real no Git
 import keyring
 
 SERVICE = "minha-app-db"
@@ -1238,67 +1321,67 @@ def conectar():
     # usar driver com prepared statements / TLS
     return {"user": user, "password": "***"}  # nunca logar senha
 </code></pre>
-    </section>
+      </section>
 
-    <!-- ===================== CASOS RESUMO ===================== -->
-    <section class="section rough" id="casos">
-      <h2>📋 Atividade 9 — Mapa dos estudos de caso</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Caso</th>
-            <th>Problema</th>
-            <th>OWASP</th>
-            <th>CWE</th>
-            <th>Controle neste projeto</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>1 Controle de acesso</td>
-            <td>IDOR via parâmetro na URL</td>
-            <td>A01 Broken Access Control</td>
-            <td>CWE-639 / 285</td>
-            <td>Lab Anti-IDOR — valida sessão vs recurso</td>
-          </tr>
-          <tr>
-            <td>2 Senha fraca</td>
-            <td>Aceita 123456; sem limite de tentativas</td>
-            <td>A07 Authentication Failures</td>
-            <td>CWE-521 / 307</td>
-            <td>Lab Senha & brute-force</td>
-          </tr>
-          <tr>
-            <td>3 Mensagem de erro</td>
-            <td>Vaza host DB, tabelas, stack</td>
-            <td>A05 Security Misconfiguration</td>
-            <td>CWE-209</td>
-            <td>Lab Erros seguros</td>
-          </tr>
-          <tr>
-            <td>4 Sessão</td>
-            <td>“Voltar” após logout ainda mostra área restrita</td>
-            <td>A07 / A01</td>
-            <td>CWE-613</td>
-            <td>Lab Sessão / logout</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
+      <!-- ===================== CASOS RESUMO ===================== -->
+      <section class="section rough" id="casos">
+        <h2>📋 Atividade 9 — Mapa dos estudos de caso</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Caso</th>
+              <th>Problema</th>
+              <th>OWASP</th>
+              <th>CWE</th>
+              <th>Controle neste projeto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1 Controle de acesso</td>
+              <td>IDOR via parâmetro na URL</td>
+              <td>A01 Broken Access Control</td>
+              <td>CWE-639 / 285</td>
+              <td>Lab Anti-IDOR — valida sessão vs recurso</td>
+            </tr>
+            <tr>
+              <td>2 Senha fraca</td>
+              <td>Aceita 123456; sem limite de tentativas</td>
+              <td>A07 Authentication Failures</td>
+              <td>CWE-521 / 307</td>
+              <td>Lab Senha & brute-force</td>
+            </tr>
+            <tr>
+              <td>3 Mensagem de erro</td>
+              <td>Vaza host DB, tabelas, stack</td>
+              <td>A05 Security Misconfiguration</td>
+              <td>CWE-209</td>
+              <td>Lab Erros seguros</td>
+            </tr>
+            <tr>
+              <td>4 Sessão</td>
+              <td>“Voltar” após logout ainda mostra área restrita</td>
+              <td>A07 / A01</td>
+              <td>CWE-613</td>
+              <td>Lab Sessão / logout</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
 
-    <!-- ===================== REFS ===================== -->
-    <section class="section rough" id="refs">
-      <h2>📚 Referências</h2>
-      <ul>
-        <li>OWASP Top 10 · ASVS · Testing Guide (WSTG) · Cheat Sheets</li>
-        <li>MITRE CWE (89, 209, 285, 307, 521, 613, 639) · CVE / NVD / CISA KEV</li>
-        <li>NIST SSDF (SP 800-218) · SP 800-63B · SP 800-88</li>
-        <li>ISO/IEC 27001 · 27034 · SEI CERT Coding Standards</li>
-        <li>LGPD (Lei 13.709/2018) — Arts. 6º, 46–48</li>
-        <li>Python Keyring — cofre de credenciais do SO</li>
-      </ul>
-      <p class="muted">Documentação de rastreabilidade: <span class="mono">RASTREABILIDADE-ATIVIDADES.md</span></p>
-    </section>
+      <!-- ===================== REFS ===================== -->
+      <section class="section rough" id="refs">
+        <h2>📚 Referências</h2>
+        <ul>
+          <li>OWASP Top 10 · ASVS · Testing Guide (WSTG) · Cheat Sheets</li>
+          <li>MITRE CWE (89, 209, 285, 307, 521, 613, 639) · CVE / NVD / CISA KEV</li>
+          <li>NIST SSDF (SP 800-218) · SP 800-63B · SP 800-88</li>
+          <li>ISO/IEC 27001 · 27034 · SEI CERT Coding Standards</li>
+          <li>LGPD (Lei 13.709/2018) — Arts. 6º, 46–48</li>
+          <li>Python Keyring — cofre de credenciais do SO</li>
+        </ul>
+        <p class="muted">Documentação de rastreabilidade: <span class="mono">RASTREABILIDADE-ATIVIDADES.md</span></p>
+      </section>
   </main>
 
   <footer>Projeto Final · LPS-SSDLC · estilo Excalidraw · uso educacional · sem backend</footer>
